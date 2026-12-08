@@ -1,0 +1,4938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TEAM EVOLVE – Student Notes & Study Material Sharing Platform. Learn Together, Grow Together. Access and share college notes, PYQs, and assignments." />
+  <title>TEAM EVOLVE – Student Notes &amp; Study Material Sharing Platform</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22te-grad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%2264%22%20y2%3D%2264%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2245%25%22%20stop-color%3D%22%233B82F6%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2275%25%22%20stop-color%3D%22%2306B6D4%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23EC4899%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230B0818%22/%3E%0A%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20stroke%3D%22url%28%23te-grad%29%22%20stroke-width%3D%222.5%22%20stroke-opacity%3D%220.85%22/%3E%0A%20%20%3Cpath%20d%3D%22M18%2022L32%2015L46%2022L32%2029L18%2022Z%22%20fill%3D%22url%28%23te-grad%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M22%2027.5V39.5C22%2042.5%2026.5%2046%2032%2046C37.5%2046%2042%2042.5%2042%2039.5V27.5L32%2032.5L22%2027.5Z%22%20fill%3D%22url%28%23te-grad%29%22%20fill-opacity%3D%220.85%22/%3E%0A%20%20%3Cpath%20d%3D%22M48%2024V38%22%20stroke%3D%22%2306B6D4%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2240.5%22%20r%3D%222.5%22%20fill%3D%22%23EC4899%22/%3E%0A%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   TEAM EVOLVE — Design System & Theme Variables
+   Dark Purple, Blue, Cyan & Pink Gradient EdTech Theme
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-base: #070514;
+  --bg-elevated: #0f0b24;
+  --bg-surface: rgba(20, 16, 46, 0.68);
+  --bg-surface-strong: rgba(24, 19, 54, 0.9);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-hover: rgba(255, 255, 255, 0.08);
+
+  /* Brand Palette */
+  --purple-500: #8b5cf6;
+  --purple-600: #7c3aed;
+  --blue-500: #3b82f6;
+  --cyan-400: #22d3ee;
+  --cyan-500: #06b6d4;
+  --pink-400: #f472b6;
+  --pink-500: #ec4899;
+
+  /* Gradients */
+  --grad-brand: linear-gradient(135deg, #7c3aed 0%, #3b82f6 38%, #06b6d4 72%, #ec4899 100%);
+  --grad-brand-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(59, 130, 246, 0.16) 45%, rgba(6, 182, 212, 0.16) 75%, rgba(236, 72, 153, 0.2) 100%);
+  --grad-cta: linear-gradient(135deg, #7c3aed 0%, #3b82f6 55%, #06b6d4 100%);
+  --grad-pink-purple: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  --grad-cyan-blue: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Borders & Glows */
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-bright: rgba(139, 92, 246, 0.42);
+  --border-cyan: rgba(34, 211, 238, 0.35);
+  --shadow-glass: 0 18px 45px rgba(3, 2, 14, 0.55);
+  --shadow-glow: 0 0 36px rgba(124, 58, 237, 0.25), 0 0 64px rgba(6, 182, 212, 0.12);
+
+  /* Semantic Status */
+  --success: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --info: #38bdf8;
+  --info-bg: rgba(56, 189, 248, 0.14);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --container-max: 1240px;
+  --nav-height: 76px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Ambient Cosmic Gradient Background */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(124, 58, 237, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 75% 84%, rgba(236, 72, 153, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 22% 85%, rgba(59, 130, 246, 0.18) 0%, transparent 44%),
+    var(--bg-base);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  animation: orbFloat 18s ease-in-out infinite alternate;
+}
+
+.orb-purple {
+  width: 440px;
+  height: 440px;
+  top: -120px;
+  left: -80px;
+  background: rgba(124, 58, 237, 0.45);
+}
+
+.orb-cyan {
+  width: 380px;
+  height: 380px;
+  top: 18%;
+  right: -100px;
+  background: rgba(6, 182, 212, 0.36);
+  animation-delay: -5s;
+}
+
+.orb-pink {
+  width: 420px;
+  height: 420px;
+  bottom: -140px;
+  left: 35%;
+  background: rgba(236, 72, 153, 0.34);
+  animation-delay: -10s;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 25%, transparent 80%);
+}
+
+@keyframes orbFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(28px, -22px, 0) scale(1.08); }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeSlideUp 0.42s var(--ease-out) both;
+}
+
+/* Text Utilities */
+.gradient-text {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #090617;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+/* ==========================================================================
+   TEAM EVOLVE — Layout, Navigation, Grids & Footer
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.app-main {
+  flex: 1;
+  padding-top: calc(var(--nav-height) + 16px);
+  padding-bottom: 72px;
+}
+
+.section {
+  padding: 52px 0;
+}
+
+.section-sm {
+  padding: 32px 0;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan-400);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  max-width: 640px;
+  font-size: 0.98rem;
+}
+
+/* Header & Navbar */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: var(--nav-height);
+  background: rgba(9, 6, 22, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.brand-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-size: 1.12rem;
+  letter-spacing: 0.03em;
+}
+
+.brand-tagline-mini {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--cyan-400);
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  padding: 8px 13px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s var(--ease-out);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+  background: var(--grad-brand-soft);
+  border: 1px solid var(--border-bright);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  background: rgba(11, 8, 28, 0.96);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 18px 24px 24px;
+  z-index: 89;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-drawer.open {
+  display: flex;
+}
+
+/* Grid Systems */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 40px 0 36px;
+}
+
+.hero-shell {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 48px 44px;
+  background:
+    radial-gradient(circle at top right, rgba(6, 182, 212, 0.16), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.16), transparent 45%),
+    rgba(19, 15, 42, 0.72);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-glass), var(--shadow-glow);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(124, 58, 237, 0.18);
+  border: 1px solid rgba(139, 92, 246, 0.42);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e9d5ff;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.hero-tagline {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, #22d3ee, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  margin: 0 0 26px;
+  color: var(--text-secondary);
+  font-size: 1.03rem;
+  max-width: 560px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-stat-val {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Dashboard Layout */
+.dashboard-banner {
+  border-radius: var(--radius-xl);
+  padding: 30px 32px;
+  background: var(--grad-brand-soft);
+  border: 1px solid var(--border-bright);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.dashboard-split {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: auto;
+  background: rgba(7, 5, 18, 0.92);
+  border-top: 1px solid var(--border-subtle);
+  padding: 52px 0 28px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: var(--text-primary);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s;
+}
+
+.footer-link-btn:hover {
+  color: var(--cyan-400);
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.social-btn:hover {
+  border-color: var(--cyan-400);
+  color: var(--cyan-400);
+  transform: translateY(-2px);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1040px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .hero-shell {
+    grid-template-columns: 1fr;
+    padding: 34px 26px;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-split {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 16px;
+  }
+  .hero-shell {
+    padding: 26px 18px;
+  }
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-actions .hide-sm {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   TEAM EVOLVE — Glassmorphism Cards, Buttons, Forms, Modals & UI Components
+   ========================================================================== */
+
+/* Glass Card */
+.glass-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-glass);
+  padding: 22px;
+  transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
+}
+
+.glass-card.interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-bright);
+  box-shadow: 0 22px 48px rgba(3, 2, 16, 0.72), 0 0 28px rgba(124, 58, 237, 0.22);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--grad-cta);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(6, 182, 212, 0.42);
+}
+
+.btn-accent {
+  background: var(--grad-pink-purple);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.32);
+}
+
+.btn-accent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(236, 72, 153, 0.48);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--cyan-400);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.38);
+  color: #fca5a5;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 14px 26px;
+  font-size: 1rem;
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-notes {
+  background: rgba(124, 58, 237, 0.2);
+  color: #ddd6fe;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.badge-pyqs {
+  background: rgba(6, 182, 212, 0.18);
+  color: #a5f3fc;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+}
+
+.badge-assignments {
+  background: rgba(236, 72, 153, 0.18);
+  color: #fbcfe8;
+  border: 1px solid rgba(244, 114, 182, 0.38);
+}
+
+.badge-premium {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(236, 72, 153, 0.22));
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.badge-neutral {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Category Feature Cards */
+.category-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.category-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.icon-purple { background: linear-gradient(135deg, #7c3aed, #3b82f6); }
+.icon-cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+.icon-pink { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+
+/* Material Cards */
+.material-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
+}
+
+.material-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.material-title {
+  margin: 8px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--text-primary);
+}
+
+.material-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.material-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.meta-chip {
+  font-size: 0.75rem;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+.material-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.material-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Search & Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--cyan-400);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 13px 16px 13px 46px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(11, 8, 28, 0.82);
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--cyan-400);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Tabs */
+.tab-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 11, 36, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.tab-pill {
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-pill:hover {
+  color: var(--text-primary);
+}
+
+.tab-pill.active {
+  background: var(--grad-cta);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+}
+
+/* Forms */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 7, 26, 0.85);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--purple-500);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.form-control option {
+  background: #120e29;
+  color: #f8fafc;
+}
+
+textarea.form-control {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-error {
+  font-size: 0.8rem;
+  color: #fda4af;
+}
+
+.alert {
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.alert-error {
+  background: var(--danger-bg);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+}
+
+.alert-success {
+  background: var(--success-bg);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+}
+
+.alert-info {
+  background: var(--info-bg);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #bae6fd;
+}
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed rgba(139, 92, 246, 0.45);
+  border-radius: var(--radius-md);
+  padding: 26px 20px;
+  text-align: center;
+  background: rgba(124, 58, 237, 0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dropzone:hover,
+.dropzone.drag-over {
+  border-color: var(--cyan-400);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+/* Pricing Cards */
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.pricing-card.featured {
+  border-color: rgba(236, 72, 153, 0.55);
+  background:
+    radial-gradient(circle at top right, rgba(236, 72, 153, 0.16), transparent 55%),
+    rgba(24, 17, 56, 0.84);
+  box-shadow: 0 18px 48px rgba(124, 58, 237, 0.25);
+}
+
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+}
+
+.price-period {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+/* Team Cards */
+.team-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.team-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--grad-brand);
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.38);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.faq-answer {
+  padding: 0 20px 18px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  display: none;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(4, 3, 14, 0.78);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  background: rgba(16, 12, 38, 0.96);
+  border: 1px solid var(--border-bright);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  padding: 28px;
+  animation: fadeSlideUp 0.25s var(--ease-out);
+}
+
+.modal-panel.modal-xl {
+  max-width: 980px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  color: #fff;
+  border-color: var(--pink-400);
+}
+
+/* PDF Preview Frame */
+.pdf-viewer-shell {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #090617;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-viewer-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Star Rating Input */
+.star-picker {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.35rem;
+  color: var(--text-dim);
+  padding: 2px;
+  transition: transform 0.15s, color 0.15s;
+}
+
+.star-btn.active {
+  color: #fbbf24;
+}
+
+.star-btn:hover {
+  transform: scale(1.15);
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.toast {
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(17, 13, 40, 0.96);
+  border: 1px solid var(--border-bright);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  animation: fadeSlideUp 0.25s var(--ease-out);
+}
+
+.toast.toast-success { border-color: rgba(16, 185, 129, 0.55); }
+.toast.toast-error { border-color: rgba(239, 68, 68, 0.55); }
+.toast.toast-info { border-color: rgba(34, 211, 238, 0.55); }
+
+/* Announcement Strip */
+.announcement-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 46px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+@media (max-width: 1040px) {
+  .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+  .material-actions {
+    grid-template-columns: 1fr;
+  }
+  .pdf-viewer-shell {
+    height: 320px;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Ambient Background Mesh -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-purple"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-pink"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="navbar-root" class="site-header"></header>
+
+  <!-- Main View Container -->
+  <main id="app-root" class="app-main" tabindex="-1"></main>
+
+  <!-- Footer -->
+  <footer id="footer-root" class="site-footer"></footer>
+
+  <!-- Modal & Toast Portals -->
+  <div id="modal-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-container" aria-live="assertive"></div>
+
+  <script>
+(function () {
+  'use strict';
+
+// --- js/utils.js ---
+/**
+ * TEAM EVOLVE — Shared Utilities, Safe Escaping, Formatters & Inline SVG Icons
+ */
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function formatBytes(bytes) {
+  if (!bytes || bytes <= 0) return 'PDF';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+function formatShortDate(iso) {
+  try {
+    return new Date(iso).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  } catch {
+    return 'Recent';
+  }
+}
+function renderOptions(items, selected = '', placeholder = '') {
+  const head = placeholder ? `<option value="">${escapeHtml(placeholder)}</option>` : '';
+  return (
+    head +
+    items
+      .map((item) => {
+        const isSel = item === selected ? 'selected' : '';
+        return `<option value="${escapeHtml(item)}" ${isSel}>${escapeHtml(item)}</option>`;
+      })
+      .join('')
+  );
+}
+const ICONS = {
+  logo: `<svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="teLogoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#7C3AED"/>
+        <stop offset="45%" stop-color="#3B82F6"/>
+        <stop offset="75%" stop-color="#06B6D4"/>
+        <stop offset="100%" stop-color="#EC4899"/>
+      </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="16" fill="#130D2E"/>
+    <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#teLogoGrad)" stroke-width="2.5"/>
+    <path d="M18 22L32 15L46 22L32 29L18 22Z" fill="url(#teLogoGrad)"/>
+    <path d="M22 27.5V39.5C22 42.5 26.5 46 32 46C37.5 46 42 42.5 42 39.5V27.5L32 32.5L22 27.5Z" fill="url(#teLogoGrad)" fill-opacity="0.88"/>
+    <path d="M48 24V38" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="48" cy="40.5" r="2.5" fill="#EC4899"/>
+  </svg>`,
+  search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  upload: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+  download: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  eye: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  book: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+  fileText: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+  clipboard: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg>`,
+  star: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  menu: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
+  close: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  sparkles: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`,
+  user: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+  bell: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+  chevronDown: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+  crown: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`,
+};
+
+// --- js/seedData.js ---
+/**
+ * TEAM EVOLVE — Curated Academic Catalog, Seed Materials, Team & FAQs
+ */
+const UNIVERSITIES = [
+  'Delhi University (DU)',
+  'Guru Gobind Singh Indraprastha University (GGSIPU)',
+  'Dr. A.P.J. Abdul Kalam Technical University (AKTU)',
+  'Mumbai University',
+  'Savitribai Phule Pune University (SPPU)',
+  'Anna University',
+  'Vellore Institute of Technology (VIT)',
+  'SRM Institute of Science & Technology',
+  'Banaras Hindu University (BHU)',
+  'Chandigarh University',
+];
+const COURSES = [
+  'B.Tech CSE',
+  'B.Tech IT',
+  'B.Tech ECE',
+  'BCA',
+  'MCA',
+  'B.Sc Computer Science',
+  'BBA',
+  'MBA',
+  'B.Com (Hons)',
+];
+const SEMESTERS = [
+  'Semester 1',
+  'Semester 2',
+  'Semester 3',
+  'Semester 4',
+  'Semester 5',
+  'Semester 6',
+  'Semester 7',
+  'Semester 8',
+];
+const CATEGORIES = ['Notes', 'PYQs', 'Assignments'];
+const TEAM_MEMBERS = [
+  {
+    name: 'Aarohi Suman',
+    role: 'Founder & CEO',
+    initials: 'AS',
+    bio: 'Leads the vision of TEAM EVOLVE to make reliable college notes and exam preparation accessible to every student.',
+    gradient: 'linear-gradient(135deg, #7c3aed, #ec4899)',
+  },
+  {
+    name: 'Shalabh Kumar Jha',
+    role: 'Product & Technology Head',
+    initials: 'SK',
+    bio: 'Architects the platform experience, fast search systems, and clean tools for sharing and previewing academic PDFs.',
+    gradient: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
+  },
+  {
+    name: 'Avikal Mishra',
+    role: 'Operations Head',
+    initials: 'AM',
+    bio: 'Oversees campus contributor communities, material quality verification, and university-wise catalog organization.',
+    gradient: 'linear-gradient(135deg, #8b5cf6, #3b82f6)',
+  },
+  {
+    name: 'Jayant Sen',
+    role: 'Marketing & Research Head',
+    initials: 'JS',
+    bio: 'Drives student outreach, university ambassador programs, and research into what exam resources students need most.',
+    gradient: 'linear-gradient(135deg, #06b6d4, #10b981)',
+  },
+  {
+    name: 'Himanshi Bhagnani',
+    role: 'Finance Head',
+    initials: 'HB',
+    bio: 'Manages sustainable student-first pricing, budgeting, and transparent membership planning for the platform.',
+    gradient: 'linear-gradient(135deg, #ec4899, #f59e0b)',
+  },
+];
+const ANNOUNCEMENTS = [
+  {
+    id: 'ann-1',
+    tag: 'Semester Exams',
+    title: 'Mid-Sem & End-Sem PYQ Archive Updated for 2025–2026',
+    detail: 'Fresh question papers added across DU, AKTU, GGSIPU, and Mumbai University for B.Tech, BCA, and B.Com.',
+    date: 'Dec 2026',
+  },
+  {
+    id: 'ann-2',
+    tag: 'Community Drive',
+    title: 'Share Your Handwritten or Typed Notes & Help Juniors',
+    detail: 'Upload verified subject PDFs directly from your Dashboard or Upload page with instant subject and semester tagging.',
+    date: 'Dec 2026',
+  },
+  {
+    id: 'ann-3',
+    tag: 'Proposed Plan',
+    title: 'TEAM EVOLVE Premium Study Packs (₹49/month Proposed)',
+    detail: 'Curated exam booster packs and quality-checked study bundles are currently in preview before payment rollout.',
+    date: 'Coming Soon',
+  },
+];
+const FAQS = [
+  {
+    q: 'Is TEAM EVOLVE free for college students?',
+    a: 'Yes! With our Free Membership (₹0), every student can browse, search, preview, upload, share notes, and download community study materials.',
+  },
+  {
+    q: 'What file formats can I upload to the platform?',
+    a: 'You can upload PDF (.pdf) and Word documents (.doc, .docx) up to 20 MB. PDFs are recommended because they support instant in-browser preview before downloading.',
+  },
+  {
+    q: 'How do I find notes or PYQs for my exact university and semester?',
+    a: 'Head to the Study Materials section or Dashboard and filter by Category (Notes, PYQs, Assignments), University, Course, Semester, or type a Subject name in the search bar.',
+  },
+  {
+    q: 'Are uploaded notes and downloads actually saved?',
+    a: 'Yes. TEAM EVOLVE persists student accounts, uploaded PDF/document files, download counts, and student ratings & reviews directly in your browser IndexedDB storage—no fake confirmations.',
+  },
+  {
+    q: 'What is included in the ₹49/month Premium Membership?',
+    a: 'The proposed ₹49/month Premium Membership will offer curated exam materials, quality-checked study packs, and premium resources. Payment integration is not active yet—you can join the waitlist in the Pricing section.',
+  },
+];
+const SEED_MATERIALS = [
+  {
+    id: 'mat-ds-notes',
+    title: 'Data Structures & Algorithms — Complete Unit 1–5 Notes',
+    category: 'Notes',
+    subject: 'Data Structures & Algorithms',
+    university: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)',
+    course: 'B.Tech CSE',
+    semester: 'Semester 3',
+    description: 'Comprehensive lecture notes covering Arrays, Linked Lists, Stacks, Queues, Trees, AVL rotations, Graphs (BFS/DFS), and Sorting complexities.',
+    fileName: 'DSA_Complete_Unit_1_to_5_Notes.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Aarohi Suman',
+    isPremiumPack: false,
+    downloads: 342,
+    createdAt: '2026-11-28T10:00:00.000Z',
+    sampleContent: [
+      'Unit 1: Asymptotic Notations (Big-O, Omega, Theta), Time-Space Tradeoff, Sparse Matrices.',
+      'Unit 2: Singly, Doubly & Circular Linked Lists; Stack applications (Infix to Postfix); Circular Queues.',
+      'Unit 3: Binary Trees, BST insertion/deletion, AVL Tree Rotations (LL, RR, LR, RL), Heaps & Priority Queues.',
+      'Unit 4: Graph Representations (Adjacency Matrix vs List), BFS, DFS, Dijkstra Shortest Path, Kruskal & Prim MST.',
+      'Unit 5: Searching & Sorting — QuickSort, MergeSort, HeapSort, Radix Sort, Hashing & Collision Resolution.',
+    ],
+  },
+  {
+    id: 'mat-os-notes',
+    title: 'Operating Systems — Process Scheduling, Deadlocks & Memory Notes',
+    category: 'Notes',
+    subject: 'Operating Systems',
+    university: 'Guru Gobind Singh Indraprastha University (GGSIPU)',
+    course: 'B.Tech CSE',
+    semester: 'Semester 4',
+    description: 'Clean exam-focused notes on CPU scheduling algorithms, semaphores, Banker’s algorithm, paging, segmentation, and virtual memory.',
+    fileName: 'Operating_Systems_Exam_Notes.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Shalabh Kumar Jha',
+    isPremiumPack: false,
+    downloads: 289,
+    createdAt: '2026-11-30T14:20:00.000Z',
+    sampleContent: [
+      '1. Process Lifecycle: New, Ready, Running, Waiting, Terminated; PCB structure and Context Switching.',
+      '2. CPU Scheduling: FCFS, SJF, SRTF, Round Robin (time quantum tuning), Multilevel Feedback Queue.',
+      '3. Synchronization: Critical Section Problem, Peterson Solution, Mutex Locks, Semaphores, Producer-Consumer.',
+      '4. Deadlocks: 4 Coffman Conditions, Resource Allocation Graph, Banker Algorithm safety check.',
+      '5. Memory Management: Paging, TLB hit ratio calculations, Page Replacement (FIFO, LRU, Optimal).',
+    ],
+  },
+  {
+    id: 'mat-dbms-notes',
+    title: 'Database Management Systems (DBMS) — Normalization & SQL Guide',
+    category: 'Notes',
+    subject: 'Database Management Systems',
+    university: 'Mumbai University',
+    course: 'B.Tech IT',
+    semester: 'Semester 4',
+    description: 'ER modeling, relational algebra, 1NF to BCNF step-by-step decomposition examples, transaction ACID properties, and concurrency control.',
+    fileName: 'DBMS_Normalization_SQL_Notes.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Avikal Mishra',
+    isPremiumPack: true,
+    downloads: 415,
+    createdAt: '2026-12-01T09:15:00.000Z',
+    sampleContent: [
+      'ER Diagrams: Weak entities, cardinality ratios, generalization & specialization.',
+      'Normalization: Functional dependencies, Closure of attributes, 1NF, 2NF, 3NF, BCNF lossless join decomposition.',
+      'SQL Mastery: Joins (INNER, LEFT, RIGHT), GROUP BY / HAVING, Subqueries, Views, Triggers.',
+      'Transactions: ACID properties, Conflict Serializability using Precedence Graph, Two-Phase Locking (2PL).',
+    ],
+  },
+  {
+    id: 'mat-cn-pyq',
+    title: 'Computer Networks — End-Sem Previous Year Question Papers (2022–2025)',
+    category: 'PYQs',
+    subject: 'Computer Networks',
+    university: 'Delhi University (DU)',
+    course: 'B.Sc Computer Science',
+    semester: 'Semester 5',
+    description: 'Compiled 4-year university question papers covering OSI/TCP-IP layers, Subnetting numericals, Sliding Window protocols, and Routing.',
+    fileName: 'DU_Computer_Networks_PYQs_2022_2025.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Jayant Sen',
+    isPremiumPack: false,
+    downloads: 378,
+    createdAt: '2026-12-02T11:45:00.000Z',
+    sampleContent: [
+      'Q1. Compare Go-Back-N ARQ and Selective Repeat ARQ with neat timing diagrams. [10 Marks]',
+      'Q2. Given IP block 192.168.10.0/24, divide into 6 equal subnets. Find subnet mask & broadcast addresses. [10 Marks]',
+      'Q3. Explain TCP Three-Way Handshake and Congestion Control (Slow Start & AIMD). [10 Marks]',
+      'Q4. Differentiate Distance Vector (RIP) vs Link State (OSPF) routing with Count-to-Infinity problem. [10 Marks]',
+    ],
+  },
+  {
+    id: 'mat-math3-pyq',
+    title: 'Engineering Mathematics III — University PYQ Bank with Formula Sheet',
+    category: 'PYQs',
+    subject: 'Engineering Mathematics III',
+    university: 'Savitribai Phule Pune University (SPPU)',
+    course: 'B.Tech ECE',
+    semester: 'Semester 3',
+    description: 'Solved university papers on Laplace Transforms, Fourier Series, Z-Transforms, Vector Calculus, and Probability Distributions.',
+    fileName: 'SPPU_Engg_Math_3_PYQ_Bank.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Himanshi Bhagnani',
+    isPremiumPack: true,
+    downloads: 504,
+    createdAt: '2026-12-03T16:30:00.000Z',
+    sampleContent: [
+      'Q1. Find Laplace Transform of t * sin(3t) * e^(-2t) using first shifting and derivative rules.',
+      'Q2. Obtain Fourier Series expansion of f(x) = x^2 in the interval (-pi, pi) and deduce sum of 1/n^2.',
+      'Q3. Solve difference equation using Z-Transform: y(k+2) - 3y(k+1) + 2y(k) = 4^k.',
+      'Q4. Verify Green Theorem for line integral around unit circle boundary.',
+    ],
+  },
+  {
+    id: 'mat-java-pyq',
+    title: 'Object-Oriented Programming in Java — BCA Semester 4 PYQs',
+    category: 'PYQs',
+    subject: 'Object-Oriented Programming (Java)',
+    university: 'Guru Gobind Singh Indraprastha University (GGSIPU)',
+    course: 'BCA',
+    semester: 'Semester 4',
+    description: 'Previous 3 years of external exam papers covering Inheritance, Interfaces, Exception Handling, Multithreading, and JDBC.',
+    fileName: 'GGSIPU_BCA_Java_OOP_PYQs.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Shalabh Kumar Jha',
+    isPremiumPack: false,
+    downloads: 245,
+    createdAt: '2026-12-04T08:10:00.000Z',
+    sampleContent: [
+      'Q1. Explain Method Overloading vs Method Overriding with runtime polymorphism example.',
+      'Q2. Write a Java program demonstrating custom checked exception and finally block behavior.',
+      'Q3. Describe Thread lifecycle and synchronization using synchronized blocks.',
+      'Q4. Explain JDBC architecture and steps to connect MySQL database using PreparedStatement.',
+    ],
+  },
+  {
+    id: 'mat-web-assign',
+    title: 'Web Development Lab Assignment & Viva Important Questions',
+    category: 'Assignments',
+    subject: 'Web Technologies',
+    university: 'Chandigarh University',
+    course: 'BCA',
+    semester: 'Semester 5',
+    description: 'Complete assignment solutions covering Semantic HTML5, Flexbox/Grid, DOM events, Fetch API, and 25 top viva questions.',
+    fileName: 'Web_Tech_Assignment_and_Viva_QA.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Aarohi Suman',
+    isPremiumPack: false,
+    downloads: 198,
+    createdAt: '2026-12-05T13:00:00.000Z',
+    sampleContent: [
+      'Assignment Task 1: Build a responsive student timetable grid using CSS Grid and media queries.',
+      'Assignment Task 2: Form validation script checking email format, password strength, and live DOM feedback.',
+      'Important Viva Q1: Difference between localStorage, sessionStorage, and IndexedDB.',
+      'Important Viva Q2: How Event Delegation improves performance in dynamic lists.',
+    ],
+  },
+  {
+    id: 'mat-fin-assign',
+    title: 'Financial Accounting & Ratio Analysis — Solved Assignment Pack',
+    category: 'Assignments',
+    subject: 'Financial Accounting',
+    university: 'Delhi University (DU)',
+    course: 'B.Com (Hons)',
+    semester: 'Semester 2',
+    description: 'Practice assignment problems on Trial Balance adjustments, Depreciation methods, Cash Flow Statements, and Important Exam Questions.',
+    fileName: 'DU_Financial_Accounting_Assignment.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Himanshi Bhagnani',
+    isPremiumPack: false,
+    downloads: 176,
+    createdAt: '2026-12-06T12:25:00.000Z',
+    sampleContent: [
+      'Problem 1: Prepare Trading & Profit/Loss Account and Balance Sheet with 6 closing adjustments.',
+      'Problem 2: Compare Straight Line vs Written Down Value depreciation over 4 financial years.',
+      'Important Question: Key liquidity, solvency, and profitability ratios for company evaluation.',
+    ],
+  },
+  {
+    id: 'mat-ml-assign',
+    title: 'Machine Learning — Important Questions & Practical Assignment',
+    category: 'Assignments',
+    subject: 'Machine Learning',
+    university: 'Vellore Institute of Technology (VIT)',
+    course: 'B.Tech CSE',
+    semester: 'Semester 6',
+    description: 'Assignment sheets covering Linear/Logistic Regression derivations, Decision Tree Gini/Entropy, SVM kernels, and K-Means clustering.',
+    fileName: 'VIT_Machine_Learning_Assignment_Pack.pdf',
+    fileType: 'application/pdf',
+    uploaderId: 'seed-team',
+    uploaderName: 'Jayant Sen',
+    isPremiumPack: true,
+    downloads: 312,
+    createdAt: '2026-12-07T15:50:00.000Z',
+    sampleContent: [
+      'Q1. Derive Gradient Descent update rule for Multiple Linear Regression with L2 Regularization (Ridge).',
+      'Q2. Compute Information Gain and Entropy to choose root split node for sample Tennis dataset.',
+      'Q3. Explain Precision, Recall, F1-Score, and ROC-AUC curve for imbalanced binary classification.',
+    ],
+  },
+];
+const SEED_REVIEWS = [
+  {
+    id: 'rev-1',
+    materialId: 'mat-ds-notes',
+    userId: 'seed-user-1',
+    userName: 'Riya Verma',
+    rating: 5,
+    comment: 'Saved me right before my AKTU mid-sems! AVL rotations and Graph MST sections are super clear.',
+    createdAt: '2026-12-01T11:00:00.000Z',
+  },
+  {
+    id: 'rev-2',
+    materialId: 'mat-dbms-notes',
+    userId: 'seed-user-2',
+    userName: 'Karan Mehta',
+    rating: 5,
+    comment: 'Best BCNF decomposition walkthrough I have found on any student notes site.',
+    createdAt: '2026-12-03T09:30:00.000Z',
+  },
+  {
+    id: 'rev-3',
+    materialId: 'mat-math3-pyq',
+    userId: 'seed-user-3',
+    userName: 'Sneha Kulkarni',
+    rating: 4,
+    comment: 'Very helpful SPPU PYQ collection. Would love even more Z-Transform solved examples.',
+    createdAt: '2026-12-05T18:10:00.000Z',
+  },
+];
+
+// --- js/pdfGenerator.js ---
+/**
+ * TEAM EVOLVE — Real Binary PDF Generator
+ * Produces valid %PDF-1.4 binary Blobs so pre-seeded Notes, PYQs, and
+ * Assignments can be genuinely previewed in-browser and downloaded as real PDFs.
+ */
+
+function escapePdfText(str) {
+  return String(str || '')
+    .replace(/[^\x20-\x7E]/g, '-')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+function wrapText(text, maxChars = 76) {
+  const words = String(text || '').split(/\s+/);
+  const lines = [];
+  let current = '';
+  for (const w of words) {
+    if ((current + ' ' + w).trim().length > maxChars) {
+      if (current) lines.push(current);
+      current = w;
+    } else {
+      current = (current ? current + ' ' : '') + w;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+/**
+ * Creates a valid single-page PDF Blob with structured study material content.
+ * @param {object} material
+ * @returns {Blob}
+ */
+function createStudyMaterialPdfBlob(material) {
+  const titleLines = wrapText(material.title, 54);
+  const descLines = wrapText(material.description, 78);
+  const bodyLines = Array.isArray(material.sampleContent)
+    ? material.sampleContent.flatMap((line) => wrapText(line, 78))
+    : [];
+
+  const ops = [];
+  // Top dark-purple header banner
+  ops.push('0.08 0.05 0.22 rg');
+  ops.push('0 710 612 132 re f');
+  ops.push('0.49 0.23 0.93 rg');
+  ops.push('0 706 612 4 re f');
+
+  // Header brand text
+  ops.push('BT');
+  ops.push('/F2 11 Tf');
+  ops.push('0.13 0.83 0.93 rg');
+  ops.push('48 812 Td (TEAM EVOLVE  |  Student Notes & Study Material Sharing Platform) Tj');
+  ops.push('/F1 9 Tf');
+  ops.push('0.82 0.84 0.92 rg');
+  ops.push('0 -15 Td (Learn Together, Grow Together  |  Category: ' + escapePdfText(material.category) + ') Tj');
+
+  // Title inside header
+  ops.push('/F2 17 Tf');
+  ops.push('1 1 1 rg');
+  let yOffset = -28;
+  for (const line of titleLines.slice(0, 2)) {
+    ops.push(`0 ${yOffset} Td (${escapePdfText(line)}) Tj`);
+    yOffset = -21;
+  }
+  ops.push('ET');
+
+  // Metadata card block
+  ops.push('0.95 0.96 0.99 rg');
+  ops.push('44 612 524 76 re f');
+  ops.push('0.82 0.85 0.92 RG 1 w');
+  ops.push('44 612 524 76 re S');
+
+  ops.push('BT');
+  ops.push('/F2 10 Tf');
+  ops.push('0.15 0.16 0.28 rg');
+  ops.push(`56 668 Td (Subject: ${escapePdfText(material.subject)}) Tj`);
+  ops.push(`260 0 Td (Course: ${escapePdfText(material.course)}) Tj`);
+  ops.push(`-260 -18 Td (University: ${escapePdfText(material.university)}) Tj`);
+  ops.push(`260 0 Td (Semester: ${escapePdfText(material.semester)}) Tj`);
+  ops.push(`-260 -18 Td (Contributor: ${escapePdfText(material.uploaderName || 'TEAM EVOLVE Curated')}) Tj`);
+  ops.push('ET');
+
+  // Summary & Study Content
+  ops.push('BT');
+  ops.push('/F2 12 Tf');
+  ops.push('0.36 0.18 0.72 rg');
+  ops.push('48 580 Td (Overview & Resource Notes) Tj');
+
+  ops.push('/F1 10.5 Tf');
+  ops.push('0.14 0.16 0.22 rg');
+  let curY = 560;
+  for (const line of descLines.slice(0, 6)) {
+    ops.push(`1 0 0 1 48 ${curY} Tm (${escapePdfText(line)}) Tj`);
+    curY -= 15;
+  }
+
+  curY -= 12;
+  ops.push('/F2 12 Tf');
+  ops.push('0.03 0.52 0.65 rg');
+  ops.push(`1 0 0 1 48 ${curY} Tm (Key Study Material Highlights) Tj`);
+  curY -= 20;
+
+  ops.push('/F1 10.5 Tf');
+  ops.push('0.14 0.16 0.22 rg');
+  for (const line of bodyLines.slice(0, 24)) {
+    if (curY < 72) break;
+    ops.push(`1 0 0 1 48 ${curY} Tm (${escapePdfText(line)}) Tj`);
+    curY -= 15;
+  }
+
+  // Footer
+  ops.push('/F1 8.5 Tf');
+  ops.push('0.45 0.48 0.56 rg');
+  ops.push('1 0 0 1 48 36 Tm (Shared via TEAM EVOLVE - Educational Community Resource. Learn Together, Grow Together.) Tj');
+  ops.push('ET');
+
+  const streamContent = ops.join('\n') + '\n';
+
+  const objects = [
+    '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+    '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+    '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>\nendobj\n',
+    `4 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}endstream\nendobj\n`,
+    '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+    '6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+  ];
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  for (const obj of objects) {
+    offsets.push(pdf.length);
+    pdf += obj;
+  }
+
+  const xrefStart = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += '0000000000 65535 f \n';
+  for (let i = 1; i < offsets.length; i++) {
+    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+  return new Blob([pdf], { type: 'application/pdf' });
+}
+
+// --- js/db.js ---
+/**
+ * TEAM EVOLVE — IndexedDB Persistent Storage & Auth Engine
+ * Stores student accounts, uploaded PDF/document binary blobs, material metadata,
+ * ratings & reviews, contact messages, and premium waitlist entries.
+ */
+const DB_NAME = 'TeamEvolveDB';
+const DB_VERSION = 1;
+const SESSION_KEY = 'te_active_user_id';
+const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20 MB
+
+let dbPromise = null;
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('IndexedDB is not supported in this browser.'));
+      return;
+    }
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = (event) => {
+      const db = event.target.result;
+
+      if (!db.objectStoreNames.contains('users')) {
+        const userStore = db.createObjectStore('users', { keyPath: 'id' });
+        userStore.createIndex('email', 'email', { unique: true });
+      }
+
+      if (!db.objectStoreNames.contains('materials')) {
+        const matStore = db.createObjectStore('materials', { keyPath: 'id' });
+        matStore.createIndex('category', 'category', { unique: false });
+        matStore.createIndex('university', 'university', { unique: false });
+        matStore.createIndex('uploaderId', 'uploaderId', { unique: false });
+      }
+
+      if (!db.objectStoreNames.contains('files')) {
+        db.createObjectStore('files', { keyPath: 'id' });
+      }
+
+      if (!db.objectStoreNames.contains('reviews')) {
+        const revStore = db.createObjectStore('reviews', { keyPath: 'id' });
+        revStore.createIndex('materialId', 'materialId', { unique: false });
+      }
+
+      if (!db.objectStoreNames.contains('contacts')) {
+        db.createObjectStore('contacts', { keyPath: 'id' });
+      }
+
+      if (!db.objectStoreNames.contains('waitlist')) {
+        db.createObjectStore('waitlist', { keyPath: 'email' });
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Failed to open local database.'));
+  });
+  return dbPromise;
+}
+
+function reqToPromise(req) {
+  return new Promise((resolve, reject) => {
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('Database operation failed.'));
+  });
+}
+
+function txDone(tx) {
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error('Database transaction failed.'));
+    tx.onabort = () => reject(tx.error || new Error('Database transaction was aborted.'));
+  });
+}
+
+function generateId(prefix = 'id') {
+  if (crypto && typeof crypto.randomUUID === 'function') {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+}
+
+async function hashPassword(password, salt) {
+  const raw = `${salt}:${password}`;
+  try {
+    if (window.crypto && window.crypto.subtle) {
+      const encoded = new TextEncoder().encode(raw);
+      const buf = await window.crypto.subtle.digest('SHA-256', encoded);
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+  } catch {
+    // Fall through to deterministic fallback if SubtleCrypto rejects non-HTTPS origin
+  }
+  let h = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+/**
+ * Initializes IndexedDB and seeds curated study materials with real PDF Blobs on first run.
+ */
+async function initDB() {
+  const db = await openDB();
+  const countTx = db.transaction(['materials'], 'readonly');
+  const existingCount = await reqToPromise(countTx.objectStore('materials').count());
+
+  if (existingCount === 0) {
+    const prepared = SEED_MATERIALS.map((mat) => {
+      const pdfBlob = createStudyMaterialPdfBlob(mat);
+      const { sampleContent, ...meta } = mat;
+      return {
+        meta: { ...meta, fileSize: pdfBlob.size },
+        fileRecord: {
+          id: mat.id,
+          blob: pdfBlob,
+          fileName: mat.fileName,
+          fileType: 'application/pdf',
+          size: pdfBlob.size,
+        },
+      };
+    });
+
+    const tx = db.transaction(['materials', 'files', 'reviews'], 'readwrite');
+    const matStore = tx.objectStore('materials');
+    const fileStore = tx.objectStore('files');
+    const revStore = tx.objectStore('reviews');
+
+    for (const item of prepared) {
+      matStore.put(item.meta);
+      fileStore.put(item.fileRecord);
+    }
+    for (const rev of SEED_REVIEWS) {
+      revStore.put(rev);
+    }
+    await txDone(tx);
+  }
+}
+
+/* ===========================
+   Student Authentication
+   =========================== */
+async function registerUser({ name, email, password, university, course, semester }) {
+  const cleanName = String(name || '').trim();
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const cleanUniv = String(university || '').trim();
+  const cleanCourse = String(course || '').trim();
+  const cleanSem = String(semester || '').trim();
+
+  if (cleanName.length < 2) throw new Error('Please enter your full name (at least 2 characters).');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) throw new Error('Please enter a valid email address.');
+  if (!password || password.length < 6) throw new Error('Password must be at least 6 characters long.');
+  if (!cleanUniv) throw new Error('Please select or enter your University / College.');
+  if (!cleanCourse) throw new Error('Please select your Course.');
+  if (!cleanSem) throw new Error('Please select your Semester.');
+
+  const db = await openDB();
+  const checkTx = db.transaction(['users'], 'readonly');
+  const existing = await reqToPromise(checkTx.objectStore('users').index('email').get(cleanEmail));
+  if (existing) {
+    throw new Error('An account with this email already exists. Please log in instead.');
+  }
+
+  const salt = generateId('salt');
+  const passwordHash = await hashPassword(password, salt);
+
+  const user = {
+    id: generateId('stu'),
+    name: cleanName,
+    email: cleanEmail,
+    passwordHash,
+    salt,
+    university: cleanUniv,
+    course: cleanCourse,
+    semester: cleanSem,
+    plan: 'Free Membership (₹0)',
+    createdAt: new Date().toISOString(),
+  };
+
+  const writeTx = db.transaction(['users'], 'readwrite');
+  writeTx.objectStore('users').add(user);
+  await txDone(writeTx);
+
+  localStorage.setItem(SESSION_KEY, user.id);
+  const { passwordHash: _, salt: __, ...safeUser } = user;
+  return safeUser;
+}
+async function loginUser({ email, password }) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail || !password) {
+    throw new Error('Please enter both your email address and password.');
+  }
+
+  const db = await openDB();
+  const tx = db.transaction(['users'], 'readonly');
+  const user = await reqToPromise(tx.objectStore('users').index('email').get(cleanEmail));
+  if (!user) {
+    throw new Error('No student account found with that email address.');
+  }
+
+  const attemptHash = await hashPassword(password, user.salt);
+  if (attemptHash !== user.passwordHash) {
+    throw new Error('Incorrect password. Please try again.');
+  }
+
+  localStorage.setItem(SESSION_KEY, user.id);
+  const { passwordHash: _, salt: __, ...safeUser } = user;
+  return safeUser;
+}
+function logoutUser() {
+  localStorage.removeItem(SESSION_KEY);
+}
+async function getCurrentUser() {
+  const userId = localStorage.getItem(SESSION_KEY);
+  if (!userId) return null;
+
+  const db = await openDB();
+  const tx = db.transaction(['users'], 'readonly');
+  const user = await reqToPromise(tx.objectStore('users').get(userId));
+  if (!user) {
+    localStorage.removeItem(SESSION_KEY);
+    return null;
+  }
+  const { passwordHash: _, salt: __, ...safeUser } = user;
+  return safeUser;
+}
+async function updateUserProfile(userId, updates) {
+  const cleanName = String(updates.name || '').trim();
+  const cleanUniv = String(updates.university || '').trim();
+  const cleanCourse = String(updates.course || '').trim();
+  const cleanSem = String(updates.semester || '').trim();
+
+  if (cleanName.length < 2) throw new Error('Name must be at least 2 characters.');
+  if (!cleanUniv || !cleanCourse || !cleanSem) {
+    throw new Error('University, Course, and Semester are required.');
+  }
+
+  const db = await openDB();
+  const tx = db.transaction(['users'], 'readwrite');
+  const store = tx.objectStore('users');
+  const existing = await reqToPromise(store.get(userId));
+  if (!existing) throw new Error('Student account not found.');
+
+  const updated = {
+    ...existing,
+    name: cleanName,
+    university: cleanUniv,
+    course: cleanCourse,
+    semester: cleanSem,
+  };
+  store.put(updated);
+  await txDone(tx);
+
+  const { passwordHash: _, salt: __, ...safeUser } = updated;
+  return safeUser;
+}
+
+/* ===========================
+   Materials, Files & Reviews
+   =========================== */
+async function getAllMaterials() {
+  const db = await openDB();
+  const tx = db.transaction(['materials', 'reviews'], 'readonly');
+  const [materials, reviews] = await Promise.all([
+    reqToPromise(tx.objectStore('materials').getAll()),
+    reqToPromise(tx.objectStore('reviews').getAll()),
+  ]);
+
+  const reviewsByMat = new Map();
+  for (const r of reviews) {
+    if (!reviewsByMat.has(r.materialId)) reviewsByMat.set(r.materialId, []);
+    reviewsByMat.get(r.materialId).push(r);
+  }
+
+  return materials
+    .map((m) => {
+      const matReviews = reviewsByMat.get(m.id) || [];
+      const avgRating =
+        matReviews.length > 0
+          ? Number((matReviews.reduce((acc, r) => acc + r.rating, 0) / matReviews.length).toFixed(1))
+          : 0;
+      return {
+        ...m,
+        reviewCount: matReviews.length,
+        avgRating,
+      };
+    })
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+}
+async function uploadMaterial(metadata, file, currentUser) {
+  if (!currentUser) {
+    throw new Error('Please log in or sign up before uploading study materials.');
+  }
+
+  const title = String(metadata.title || '').trim();
+  const university = String(metadata.university || '').trim();
+  const course = String(metadata.course || '').trim();
+  const semester = String(metadata.semester || '').trim();
+  const subject = String(metadata.subject || '').trim();
+  const category = String(metadata.category || '').trim();
+  const description = String(metadata.description || '').trim();
+
+  if (title.length < 4) throw new Error('Material title must be at least 4 characters.');
+  if (!university) throw new Error('Please select or enter the University name.');
+  if (!course) throw new Error('Please select the Course.');
+  if (!semester) throw new Error('Please select the Semester.');
+  if (subject.length < 2) throw new Error('Please enter the Subject name.');
+  if (!['Notes', 'PYQs', 'Assignments'].includes(category)) {
+    throw new Error('Please choose a valid category (Notes, PYQs, or Assignments).');
+  }
+  if (description.length < 10) {
+    throw new Error('Please provide a brief description (at least 10 characters).');
+  }
+  if (!file) {
+    throw new Error('Please attach a PDF or document file to upload.');
+  }
+
+  const allowedExt = /\.(pdf|doc|docx)$/i;
+  if (!allowedExt.test(file.name)) {
+    throw new Error('Unsupported file format. Please upload a .pdf, .doc, or .docx file.');
+  }
+  if (file.size === 0) {
+    throw new Error('The selected file is empty (0 bytes). Please choose a valid document.');
+  }
+  if (file.size > MAX_FILE_BYTES) {
+    throw new Error('File exceeds the 20 MB limit. Please upload a smaller document.');
+  }
+
+  // Actually read the file bytes into memory before persisting to IndexedDB
+  let buffer;
+  try {
+    buffer = await file.arrayBuffer();
+  } catch {
+    throw new Error('Unable to read the selected file from your device.');
+  }
+  if (!buffer || buffer.byteLength === 0) {
+    throw new Error('File read returned empty data.');
+  }
+
+  const mimeType =
+    file.type ||
+    (file.name.toLowerCase().endsWith('.pdf')
+      ? 'application/pdf'
+      : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+
+  const storedBlob = new Blob([buffer], { type: mimeType });
+  const materialId = generateId('mat');
+
+  const materialRecord = {
+    id: materialId,
+    title,
+    category,
+    subject,
+    university,
+    course,
+    semester,
+    description,
+    fileName: file.name,
+    fileType: mimeType,
+    fileSize: storedBlob.size,
+    uploaderId: currentUser.id,
+    uploaderName: currentUser.name,
+    isPremiumPack: false,
+    downloads: 0,
+    createdAt: new Date().toISOString(),
+  };
+
+  const fileRecord = {
+    id: materialId,
+    blob: storedBlob,
+    fileName: file.name,
+    fileType: mimeType,
+    size: storedBlob.size,
+  };
+
+  const db = await openDB();
+  const tx = db.transaction(['materials', 'files'], 'readwrite');
+  tx.objectStore('materials').add(materialRecord);
+  tx.objectStore('files').add(fileRecord);
+  await txDone(tx);
+
+  return { ...materialRecord, reviewCount: 0, avgRating: 0 };
+}
+async function getMaterialFile(materialId) {
+  const db = await openDB();
+  const tx = db.transaction(['files', 'materials'], 'readonly');
+  const [fileRec, matRec] = await Promise.all([
+    reqToPromise(tx.objectStore('files').get(materialId)),
+    reqToPromise(tx.objectStore('materials').get(materialId)),
+  ]);
+
+  if (!matRec) {
+    throw new Error('Study material record was not found.');
+  }
+  if (!fileRec || !fileRec.blob || fileRec.blob.size === 0) {
+    throw new Error('The underlying file data could not be retrieved from storage.');
+  }
+  return {
+    blob: fileRec.blob,
+    fileName: fileRec.fileName || matRec.fileName || 'study-material.pdf',
+    fileType: fileRec.fileType || matRec.fileType || 'application/pdf',
+    material: matRec,
+  };
+}
+async function recordMaterialDownload(materialId) {
+  const db = await openDB();
+  const tx = db.transaction(['materials'], 'readwrite');
+  const store = tx.objectStore('materials');
+  const mat = await reqToPromise(store.get(materialId));
+  if (!mat) throw new Error('Material not found.');
+  mat.downloads = (mat.downloads || 0) + 1;
+  store.put(mat);
+  await txDone(tx);
+  return mat.downloads;
+}
+async function deleteMaterial(materialId, userId) {
+  const db = await openDB();
+  const tx = db.transaction(['materials', 'files', 'reviews'], 'readwrite');
+  const matStore = tx.objectStore('materials');
+  const mat = await reqToPromise(matStore.get(materialId));
+  if (!mat) throw new Error('Material does not exist.');
+  if (mat.uploaderId !== userId) {
+    throw new Error('You can only delete study materials that you uploaded.');
+  }
+
+  matStore.delete(materialId);
+  tx.objectStore('files').delete(materialId);
+
+  const revStore = tx.objectStore('reviews');
+  const revList = await reqToPromise(revStore.index('materialId').getAll(materialId));
+  for (const r of revList) {
+    revStore.delete(r.id);
+  }
+  await txDone(tx);
+}
+async function getReviewsForMaterial(materialId) {
+  const db = await openDB();
+  const tx = db.transaction(['reviews'], 'readonly');
+  const list = await reqToPromise(tx.objectStore('reviews').index('materialId').getAll(materialId));
+  return list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+}
+async function addReview({ materialId, rating, comment, user }) {
+  if (!user) throw new Error('Please log in to submit a rating and review.');
+  const numRating = Number(rating);
+  const cleanComment = String(comment || '').trim();
+  if (!Number.isInteger(numRating) || numRating < 1 || numRating > 5) {
+    throw new Error('Please select a star rating between 1 and 5.');
+  }
+  if (cleanComment.length < 4) {
+    throw new Error('Please write a short review (at least 4 characters).');
+  }
+
+  const review = {
+    id: generateId('rev'),
+    materialId,
+    userId: user.id,
+    userName: user.name,
+    rating: numRating,
+    comment: cleanComment,
+    createdAt: new Date().toISOString(),
+  };
+
+  const db = await openDB();
+  const tx = db.transaction(['reviews'], 'readwrite');
+  tx.objectStore('reviews').add(review);
+  await txDone(tx);
+  return review;
+}
+
+/* ===========================
+   Contact & Premium Waitlist
+   =========================== */
+async function submitContactMessage({ name, email, subject, message }) {
+  const cleanName = String(name || '').trim();
+  const cleanEmail = String(email || '').trim();
+  const cleanSub = String(subject || '').trim();
+  const cleanMsg = String(message || '').trim();
+
+  if (cleanName.length < 2) throw new Error('Please enter your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) throw new Error('Please enter a valid email address.');
+  if (cleanSub.length < 3) throw new Error('Please enter a subject.');
+  if (cleanMsg.length < 10) throw new Error('Please enter a message (at least 10 characters).');
+
+  const record = {
+    id: generateId('msg'),
+    name: cleanName,
+    email: cleanEmail,
+    subject: cleanSub,
+    message: cleanMsg,
+    createdAt: new Date().toISOString(),
+  };
+
+  const db = await openDB();
+  const tx = db.transaction(['contacts'], 'readwrite');
+  tx.objectStore('contacts').add(record);
+  await txDone(tx);
+  return record;
+}
+async function joinPremiumWaitlist(email) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error('Please enter a valid email address.');
+  }
+
+  const db = await openDB();
+  const tx = db.transaction(['waitlist'], 'readwrite');
+  tx.objectStore('waitlist').put({
+    email: cleanEmail,
+    plan: 'Premium Membership – ₹49/month (Proposed)',
+    joinedAt: new Date().toISOString(),
+  });
+  await txDone(tx);
+}
+
+// --- js/components/navbar.js ---
+/**
+ * TEAM EVOLVE — Reusable Navigation Bar Component
+ */
+function renderNavbar(container, { route, user, onNavigate, onOpenAuth, onLogout }) {
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'materials', label: 'Study Materials' },
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'upload', label: 'Upload' },
+    { id: 'about', label: 'About Us' },
+    { id: 'contact', label: 'Contact Us' },
+  ];
+
+  const linksHtml = navItems
+    .map(
+      (item) =>
+        `<li><button type="button" class="nav-link ${route === item.id ? 'active' : ''}" data-nav="${item.id}">${item.label}</button></li>`
+    )
+    .join('');
+
+  const authHtml = user
+    ? `
+      <button type="button" class="btn btn-glass btn-sm hide-sm" data-nav="profile" title="Student Profile">
+        ${ICONS.user}
+        <span>${escapeHtml(user.name.split(' ')[0])}</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" data-nav="upload">
+        ${ICONS.upload}
+        <span>Upload</span>
+      </button>
+      <button type="button" class="btn btn-glass btn-sm hide-sm" id="nav-logout-btn">Logout</button>
+    `
+    : `
+      <button type="button" class="btn btn-glass btn-sm" id="nav-login-btn">Login</button>
+      <button type="button" class="btn btn-primary btn-sm" id="nav-signup-btn">Join Now</button>
+    `;
+
+  container.innerHTML = `
+    <div class="container navbar">
+      <div class="brand-logo" data-nav="home" role="button" tabindex="0" aria-label="TEAM EVOLVE Home">
+        ${ICONS.logo}
+        <div class="brand-logo-text">
+          <span class="brand-name gradient-text">TEAM EVOLVE</span>
+          <span class="brand-tagline-mini">Learn Together, Grow Together.</span>
+        </div>
+      </div>
+
+      <ul class="nav-links" aria-label="Main Navigation">
+        ${linksHtml}
+      </ul>
+
+      <div class="nav-actions">
+        ${authHtml}
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          ${ICONS.menu}
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      ${navItems
+        .map(
+          (item) =>
+            `<button type="button" class="nav-link ${route === item.id ? 'active' : ''}" data-nav="${item.id}">${item.label}</button>`
+        )
+        .join('')}
+      <div style="display:flex; gap:10px; margin-top:10px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+        ${
+          user
+            ? `
+              <button type="button" class="btn btn-glass btn-sm" style="flex:1;" data-nav="profile">Profile (${escapeHtml(user.name.split(' ')[0])})</button>
+              <button type="button" class="btn btn-danger btn-sm" id="mobile-logout-btn">Logout</button>
+            `
+            : `
+              <button type="button" class="btn btn-glass btn-sm" style="flex:1;" id="mobile-login-btn">Login</button>
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="mobile-signup-btn">Join Now</button>
+            `
+        }
+      </div>
+    </div>
+  `;
+
+  const drawer = container.querySelector('#mobile-drawer');
+  const toggleBtn = container.querySelector('#mobile-menu-toggle');
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = drawer.classList.toggle('open');
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.innerHTML = isOpen ? ICONS.close : ICONS.menu;
+  });
+
+  container.querySelectorAll('[data-nav]').forEach((el) => {
+    el.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      onNavigate(el.getAttribute('data-nav'));
+    });
+  });
+
+  container.querySelector('#nav-login-btn')?.addEventListener('click', () => onOpenAuth('login'));
+  container.querySelector('#mobile-login-btn')?.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    onOpenAuth('login');
+  });
+  container.querySelector('#nav-signup-btn')?.addEventListener('click', () => onOpenAuth('signup'));
+  container.querySelector('#mobile-signup-btn')?.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    onOpenAuth('signup');
+  });
+  container.querySelector('#nav-logout-btn')?.addEventListener('click', onLogout);
+  container.querySelector('#mobile-logout-btn')?.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    onLogout();
+  });
+}
+
+// --- js/components/footer.js ---
+/**
+ * TEAM EVOLVE — Reusable Footer Component
+ */
+function renderFooter(container, { onNavigate, onOpenLegal }) {
+  const year = new Date().getFullYear();
+
+  container.innerHTML = `
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" data-footer-nav="home" style="margin-bottom:14px;">
+            ${ICONS.logo}
+            <div class="brand-logo-text">
+              <span class="brand-name gradient-text">TEAM EVOLVE</span>
+              <span class="brand-tagline-mini">Learn Together, Grow Together.</span>
+            </div>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.9rem; max-width:320px; margin:0 0 18px;">
+            A student-first study material sharing platform built so college students can collaborate, access verified notes, PYQs, and assignments, and succeed together.
+          </p>
+          <div class="social-row" aria-label="Social Media Links">
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a class="social-btn" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Platform</h4>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-footer-nav="materials" data-cat="Notes">Subject Notes</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-nav="materials" data-cat="PYQs">Previous Year Papers</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-nav="materials" data-cat="Assignments">Assignments</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-nav="upload">Upload Material</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-nav="dashboard">Student Dashboard</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-footer-nav="about">About Us</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-nav="contact">Contact Us</button></li>
+            <li><button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="footer-link-btn" data-legal="terms">Terms and Conditions</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Student Support</h4>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin:0 0 10px;">
+            Questions about sharing notes or university requests?
+          </p>
+          <button type="button" class="btn btn-glass btn-sm" data-footer-nav="contact">Reach TEAM EVOLVE</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ${year} TEAM EVOLVE — Student Notes &amp; Study Material Sharing Platform.</span>
+        <span>Learn Together, Grow Together.</span>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-footer-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-footer-nav');
+      const cat = btn.getAttribute('data-cat');
+      onNavigate(target, cat ? { category: cat } : undefined);
+    });
+  });
+
+  container.querySelectorAll('[data-legal]').forEach((btn) => {
+    btn.addEventListener('click', () => onOpenLegal(btn.getAttribute('data-legal')));
+  });
+}
+
+// --- js/components/materialCard.js ---
+/**
+ * TEAM EVOLVE — Reusable Study Material Card Component
+ */
+function getCategoryBadgeClass(category) {
+  if (category === 'PYQs') return 'badge-pyqs';
+  if (category === 'Assignments') return 'badge-assignments';
+  return 'badge-notes';
+}
+function renderMaterialCard(material, { showDelete = false } = {}) {
+  const badgeClass = getCategoryBadgeClass(material.category);
+  const ratingDisplay =
+    material.avgRating > 0
+      ? `${material.avgRating} (${material.reviewCount})`
+      : 'New';
+
+  return `
+    <article class="glass-card interactive material-card" data-material-id="${escapeHtml(material.id)}">
+      <div>
+        <div class="material-card-top">
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="badge ${badgeClass}">${escapeHtml(material.category)}</span>
+            ${material.isPremiumPack ? `<span class="badge badge-premium">${ICONS.crown} Curated</span>` : ''}
+          </div>
+          <span class="badge badge-neutral">${escapeHtml(formatBytes(material.fileSize))}</span>
+        </div>
+
+        <h3 class="material-title">${escapeHtml(material.title)}</h3>
+        <p class="material-desc">${escapeHtml(material.description)}</p>
+
+        <div class="material-meta-grid">
+          <span class="meta-chip">${escapeHtml(material.subject)}</span>
+          <span class="meta-chip">${escapeHtml(material.course)}</span>
+          <span class="meta-chip">${escapeHtml(material.semester)}</span>
+          <span class="meta-chip">${escapeHtml(material.university)}</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="material-stats-row">
+          <span class="rating-pill">${ICONS.star} ${escapeHtml(ratingDisplay)}</span>
+          <span>${Number(material.downloads || 0)} downloads</span>
+          <span>${escapeHtml(formatShortDate(material.createdAt))}</span>
+        </div>
+
+        <div class="material-actions" style="margin-top:12px;">
+          <button type="button" class="btn btn-glass btn-sm" data-action="preview" data-id="${escapeHtml(material.id)}">
+            ${ICONS.eye}
+            <span>Preview</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="download" data-id="${escapeHtml(material.id)}">
+            ${ICONS.download}
+            <span>Download</span>
+          </button>
+        </div>
+        ${
+          showDelete
+            ? `<button type="button" class="btn btn-danger btn-sm" style="width:100%; margin-top:8px;" data-action="delete" data-id="${escapeHtml(material.id)}">${ICONS.trash}<span>Remove Upload</span></button>`
+            : ''
+        }
+      </div>
+    </article>
+  `;
+}
+function bindMaterialCardActions(container, { onPreview, onDownload, onDelete }) {
+  container.querySelectorAll('[data-action="preview"]').forEach((btn) => {
+    btn.addEventListener('click', () => onPreview(btn.getAttribute('data-id')));
+  });
+  container.querySelectorAll('[data-action="download"]').forEach((btn) => {
+    btn.addEventListener('click', () => onDownload(btn.getAttribute('data-id'), btn));
+  });
+  if (onDelete) {
+    container.querySelectorAll('[data-action="delete"]').forEach((btn) => {
+      btn.addEventListener('click', () => onDelete(btn.getAttribute('data-id')));
+    });
+  }
+}
+
+// --- js/components/authModal.js ---
+/**
+ * TEAM EVOLVE — Student Registration & Login Modal Component
+ */
+function openAuthModal(modalRoot, { initialMode = 'login', onSuccess, showToast }) {
+  let mode = initialMode === 'signup' ? 'signup' : 'login';
+
+  function render(errorMsg = '') {
+    const isSignup = mode === 'signup';
+
+    modalRoot.innerHTML = `
+      <div class="modal-backdrop" id="auth-backdrop">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+          <div class="modal-header">
+            <div>
+              <h2 id="auth-modal-title" style="margin:0; font-family:var(--font-display); font-size:1.35rem;">
+                ${isSignup ? 'Create Student Account' : 'Welcome Back to TEAM EVOLVE'}
+              </h2>
+              <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">
+                ${isSignup ? 'Join peers to upload, preview, and download college study materials.' : 'Log in to access your Student Dashboard and uploads.'}
+              </p>
+            </div>
+            <button type="button" class="modal-close" id="auth-close-btn" aria-label="Close modal">${ICONS.close}</button>
+          </div>
+
+          <div class="tab-pills" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:18px;">
+            <button type="button" class="tab-pill ${!isSignup ? 'active' : ''}" data-auth-tab="login">Login</button>
+            <button type="button" class="tab-pill ${isSignup ? 'active' : ''}" data-auth-tab="signup">Sign Up</button>
+          </div>
+
+          ${errorMsg ? `<div class="alert alert-error">${escapeHtml(errorMsg)}</div>` : ''}
+
+          <form id="auth-form" novalidate>
+            ${
+              isSignup
+                ? `
+                  <div class="form-group">
+                    <label class="form-label" for="auth-name">Full Name</label>
+                    <input class="form-control" id="auth-name" name="name" type="text" placeholder="e.g., Aarav Sharma" required />
+                  </div>
+                `
+                : ''
+            }
+
+            <div class="form-group">
+              <label class="form-label" for="auth-email">Student Email</label>
+              <input class="form-control" id="auth-email" name="email" type="email" placeholder="you@college.edu" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="auth-password">Password ${isSignup ? '(min. 6 characters)' : ''}</label>
+              <input class="form-control" id="auth-password" name="password" type="password" placeholder="••••••••" required minlength="6" />
+            </div>
+
+            ${
+              isSignup
+                ? `
+                  <div class="form-group">
+                    <label class="form-label" for="auth-univ">University / College</label>
+                    <select class="form-control" id="auth-univ" name="universitySelect" required>
+                      ${renderOptions([...UNIVERSITIES, 'Other (Enter manually)'], '', 'Select your University / College')}
+                    </select>
+                  </div>
+
+                  <div class="form-group" id="auth-univ-other-wrap" style="display:none;">
+                    <label class="form-label" for="auth-univ-other">Enter University / College Name</label>
+                    <input class="form-control" id="auth-univ-other" name="universityOther" type="text" placeholder="e.g., NIT Trichy" />
+                  </div>
+
+                  <div class="grid-2" style="gap:12px;">
+                    <div class="form-group">
+                      <label class="form-label" for="auth-course">Course</label>
+                      <select class="form-control" id="auth-course" name="course" required>
+                        ${renderOptions(COURSES, '', 'Select Course')}
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="auth-semester">Semester</label>
+                      <select class="form-control" id="auth-semester" name="semester" required>
+                        ${renderOptions(SEMESTERS, '', 'Select Semester')}
+                      </select>
+                    </div>
+                  </div>
+                `
+                : ''
+            }
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;" id="auth-submit-btn">
+              ${isSignup ? 'Create Account & Open Dashboard' : 'Login to Dashboard'}
+            </button>
+          </form>
+        </div>
+      </div>
+    `;
+
+    const close = () => {
+      modalRoot.innerHTML = '';
+    };
+
+    modalRoot.querySelector('#auth-close-btn').addEventListener('click', close);
+    modalRoot.querySelector('#auth-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'auth-backdrop') close();
+    });
+
+    modalRoot.querySelectorAll('[data-auth-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        mode = tab.getAttribute('data-auth-tab');
+        render('');
+      });
+    });
+
+    const univSelect = modalRoot.querySelector('#auth-univ');
+    const otherWrap = modalRoot.querySelector('#auth-univ-other-wrap');
+    univSelect?.addEventListener('change', () => {
+      otherWrap.style.display = univSelect.value === 'Other (Enter manually)' ? 'flex' : 'none';
+    });
+
+    modalRoot.querySelector('#auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = modalRoot.querySelector('#auth-submit-btn');
+      submitBtn.disabled = true;
+
+      try {
+        let user;
+        if (isSignup) {
+          const selectedUniv = form.universitySelect.value;
+          const university =
+            selectedUniv === 'Other (Enter manually)' ? form.universityOther.value : selectedUniv;
+
+          user = await registerUser({
+            name: form.name.value,
+            email: form.email.value,
+            password: form.password.value,
+            university,
+            course: form.course.value,
+            semester: form.semester.value,
+          });
+          showToast(`Welcome aboard, ${user.name}! Your student account is ready.`, 'success');
+        } else {
+          user = await loginUser({
+            email: form.email.value,
+            password: form.password.value,
+          });
+          showToast(`Welcome back, ${user.name}!`, 'success');
+        }
+        close();
+        onSuccess(user);
+      } catch (err) {
+        render(err.message || 'Authentication failed. Please check your details.');
+      }
+    });
+  }
+
+  render();
+}
+
+// --- js/components/pdfPreviewModal.js ---
+/**
+ * TEAM EVOLVE — PDF Preview, Real Download & Ratings/Reviews Modal
+ */
+async function openMaterialPreviewModal(
+  modalRoot,
+  { material, user, onDownload, onReviewAdded, onOpenAuth, showToast }
+) {
+  let blobUrl = null;
+  let reviews = [];
+  let selectedRating = 5;
+  let fileError = '';
+  let fileInfo = null;
+
+  function cleanup() {
+    if (blobUrl) {
+      URL.revokeObjectURL(blobUrl);
+      blobUrl = null;
+    }
+    modalRoot.innerHTML = '';
+  }
+
+  function renderLoading() {
+    modalRoot.innerHTML = `
+      <div class="modal-backdrop" id="preview-backdrop">
+        <div class="modal-panel modal-xl" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h2 style="margin:0; font-family:var(--font-display);">Loading Material Preview...</h2>
+            <button type="button" class="modal-close" id="preview-close-btn">${ICONS.close}</button>
+          </div>
+          <p style="color:var(--text-muted);">Retrieving study document from storage...</p>
+        </div>
+      </div>
+    `;
+    modalRoot.querySelector('#preview-close-btn')?.addEventListener('click', cleanup);
+  }
+
+  function renderContent(reviewError = '') {
+    const isPdf =
+      fileInfo &&
+      (fileInfo.fileType === 'application/pdf' ||
+        fileInfo.fileName.toLowerCase().endsWith('.pdf'));
+
+    const avg =
+      reviews.length > 0
+        ? (reviews.reduce((a, r) => a + r.rating, 0) / reviews.length).toFixed(1)
+        : 'No ratings yet';
+
+    modalRoot.innerHTML = `
+      <div class="modal-backdrop" id="preview-backdrop">
+        <div class="modal-panel modal-xl" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+          <div class="modal-header">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <span class="badge badge-notes">${escapeHtml(material.category)}</span>
+                <span class="badge badge-neutral">${escapeHtml(material.subject)}</span>
+                <span class="badge badge-neutral">${escapeHtml(material.course)} · ${escapeHtml(material.semester)}</span>
+              </div>
+              <h2 id="preview-title" style="margin:0; font-family:var(--font-display); font-size:1.35rem;">
+                ${escapeHtml(material.title)}
+              </h2>
+              <p style="margin:4px 0 0; font-size:0.85rem; color:var(--text-muted);">
+                ${escapeHtml(material.university)} · Shared by ${escapeHtml(material.uploaderName || 'Student')} · ${escapeHtml(formatBytes(material.fileSize))}
+              </p>
+            </div>
+            <button type="button" class="modal-close" id="preview-close-btn" aria-label="Close preview">${ICONS.close}</button>
+          </div>
+
+          <p style="color:var(--text-secondary); font-size:0.93rem; margin:0 0 16px;">
+            ${escapeHtml(material.description)}
+          </p>
+
+          <div class="pdf-viewer-shell" style="margin-bottom:18px;">
+            ${
+              fileError
+                ? `<div class="alert alert-error" style="margin:20px;">${escapeHtml(fileError)}</div>`
+                : isPdf && blobUrl
+                  ? `<iframe class="pdf-viewer-frame" src="${blobUrl}" title="${escapeHtml(material.title)}"></iframe>`
+                  : `
+                    <div style="padding:28px; text-align:center;">
+                      <div style="margin-bottom:10px; color:var(--cyan-400);">${ICONS.fileText}</div>
+                      <h3 style="margin:0 0 6px;">${escapeHtml(fileInfo?.fileName || material.fileName)}</h3>
+                      <p style="color:var(--text-muted); font-size:0.9rem; margin:0 0 16px;">
+                        Inline preview is available for PDF files. Click Download to open this document on your device.
+                      </p>
+                    </div>
+                  `
+            }
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border-subtle);">
+            <div style="display:flex; align-items:center; gap:14px; font-size:0.9rem; color:var(--text-secondary);">
+              <span class="rating-pill">${ICONS.star} ${escapeHtml(String(avg))} (${reviews.length} reviews)</span>
+              <span>${Number(material.downloads || 0)} downloads</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              ${
+                isPdf && blobUrl
+                  ? `<a class="btn btn-glass" href="${blobUrl}" target="_blank" rel="noopener noreferrer">${ICONS.eye}<span>Open in New Tab</span></a>`
+                  : ''
+              }
+              <button type="button" class="btn btn-primary" id="modal-download-btn">
+                ${ICONS.download}
+                <span>Download ${isPdf ? 'PDF' : 'Document'}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ratings & Reviews Section -->
+          <div style="margin-top:20px;">
+            <h3 style="margin:0 0 12px; font-family:var(--font-display); font-size:1.1rem;">
+              Student Ratings &amp; Reviews
+            </h3>
+
+            ${
+              user
+                ? `
+                  <form id="review-form" class="glass-card" style="padding:16px; margin-bottom:18px;">
+                    ${reviewError ? `<div class="alert alert-error">${escapeHtml(reviewError)}</div>` : ''}
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+                      <span style="font-size:0.88rem; font-weight:600; color:var(--text-secondary);">Rate this study material:</span>
+                      <div class="star-picker" id="star-picker">
+                        ${[1, 2, 3, 4, 5]
+                          .map(
+                            (n) =>
+                              `<button type="button" class="star-btn ${n <= selectedRating ? 'active' : ''}" data-star="${n}" aria-label="Rate ${n} stars">★</button>`
+                          )
+                          .join('')}
+                      </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                      <textarea class="form-control" id="review-comment" name="comment" placeholder="Share how helpful these notes or PYQs were for your exam..." style="min-height:72px;" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-glass btn-sm">Submit Review</button>
+                  </form>
+                `
+                : `
+                  <div class="alert alert-info" style="justify-content:space-between; align-items:center;">
+                    <span>Log in to rate this resource and post a review for fellow students.</span>
+                    <button type="button" class="btn btn-primary btn-sm" id="review-login-btn">Login</button>
+                  </div>
+                `
+            }
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${
+                reviews.length === 0
+                  ? `<p style="color:var(--text-muted); font-size:0.9rem; margin:0;">No reviews yet. Be the first student to review this material!</p>`
+                  : reviews
+                      .map(
+                        (r) => `
+                          <div class="announcement-card" style="justify-content:space-between;">
+                            <div>
+                              <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+                                <strong style="font-size:0.9rem;">${escapeHtml(r.userName)}</strong>
+                                <span class="rating-pill" style="font-size:0.8rem;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                              </div>
+                              <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">${escapeHtml(r.comment)}</p>
+                            </div>
+                            <span style="font-size:0.76rem; color:var(--text-dim); white-space:nowrap;">${escapeHtml(formatShortDate(r.createdAt))}</span>
+                          </div>
+                        `
+                      )
+                      .join('')
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    modalRoot.querySelector('#preview-close-btn').addEventListener('click', cleanup);
+    modalRoot.querySelector('#preview-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'preview-backdrop') cleanup();
+    });
+
+    modalRoot.querySelector('#modal-download-btn').addEventListener('click', async (e) => {
+      await onDownload(material.id, e.currentTarget);
+    });
+
+    modalRoot.querySelector('#review-login-btn')?.addEventListener('click', () => {
+      cleanup();
+      onOpenAuth('login');
+    });
+
+    modalRoot.querySelectorAll('#star-picker .star-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedRating = Number(btn.getAttribute('data-star'));
+        modalRoot.querySelectorAll('#star-picker .star-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.getAttribute('data-star')) <= selectedRating);
+        });
+      });
+    });
+
+    modalRoot.querySelector('#review-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const comment = e.target.comment.value;
+      try {
+        const newReview = await addReview({
+          materialId: material.id,
+          rating: selectedRating,
+          comment,
+          user,
+        });
+        reviews = [newReview, ...reviews];
+        showToast('Your review has been saved!', 'success');
+        onReviewAdded?.();
+        renderContent('');
+      } catch (err) {
+        renderContent(err.message || 'Could not submit review.');
+      }
+    });
+  }
+
+  renderLoading();
+
+  try {
+    const [fileRes, revList] = await Promise.all([
+      getMaterialFile(material.id),
+      getReviewsForMaterial(material.id),
+    ]);
+    fileInfo = fileRes;
+    reviews = revList;
+    blobUrl = URL.createObjectURL(fileRes.blob);
+  } catch (err) {
+    fileError = err.message || 'Could not load file from storage.';
+    try {
+      reviews = await getReviewsForMaterial(material.id);
+    } catch {
+      reviews = [];
+    }
+  }
+
+  renderContent();
+}
+
+// --- js/components/infoModals.js ---
+/**
+ * TEAM EVOLVE — Legal Modals (Privacy Policy, Terms) & Proposed Premium Membership Modal
+ */
+function openLegalModal(modalRoot, type) {
+  const isPrivacy = type === 'privacy';
+  const title = isPrivacy ? 'Privacy Policy' : 'Terms and Conditions';
+
+  const bodyHtml = isPrivacy
+    ? `
+      <p><strong>TEAM EVOLVE</strong> respects student privacy and collects only the profile details you provide (Name, Email, University, Course, and Semester) to personalize your Student Dashboard and attribute shared materials.</p>
+      <p>Uploaded PDFs, documents, ratings, and reviews are stored in your browser’s persistent IndexedDB storage. We do not sell student data or share personal details with third parties.</p>
+      <p>You can edit your student profile or delete any material you uploaded at any time from your Profile page.</p>
+    `
+    : `
+      <p>By using <strong>TEAM EVOLVE – Student Notes &amp; Study Material Sharing Platform</strong>, you agree to upload only legitimate educational notes, previous year question papers, and academic assignments.</p>
+      <p>Do not upload copyrighted textbooks without permission, misleading documents, or inappropriate content. Community materials are shared for collaborative learning and exam preparation.</p>
+      <p>The proposed <strong>Premium Membership (₹49/month)</strong> is currently in preview; no real charges or payments are processed on this site.</p>
+    `;
+
+  modalRoot.innerHTML = `
+    <div class="modal-backdrop" id="legal-backdrop">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+        <div class="modal-header">
+          <h2 id="legal-title" style="margin:0; font-family:var(--font-display);">${title}</h2>
+          <button type="button" class="modal-close" id="legal-close">${ICONS.close}</button>
+        </div>
+        <div style="color:var(--text-secondary); font-size:0.93rem; display:flex; flex-direction:column; gap:12px;">
+          ${bodyHtml}
+        </div>
+        <div style="margin-top:20px; text-align:right;">
+          <button type="button" class="btn btn-primary btn-sm" id="legal-ok">Got it</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const close = () => {
+    modalRoot.innerHTML = '';
+  };
+  modalRoot.querySelector('#legal-close').addEventListener('click', close);
+  modalRoot.querySelector('#legal-ok').addEventListener('click', close);
+  modalRoot.querySelector('#legal-backdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'legal-backdrop') close();
+  });
+}
+function openPremiumModal(modalRoot, { user, showToast }) {
+  function render(statusMsg = '', isError = false) {
+    modalRoot.innerHTML = `
+      <div class="modal-backdrop" id="premium-backdrop">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="premium-title">
+          <div class="modal-header">
+            <div>
+              <span class="badge badge-premium" style="margin-bottom:8px;">${ICONS.crown} Proposed Plan</span>
+              <h2 id="premium-title" style="margin:0; font-family:var(--font-display);">
+                Premium Membership — ₹49/month
+              </h2>
+            </div>
+            <button type="button" class="modal-close" id="premium-close">${ICONS.close}</button>
+          </div>
+
+          <div class="alert alert-info">
+            <span>
+              Payment integration is not enabled yet. This ₹49/month plan is currently a <strong>proposed membership tier</strong>—you will not be charged.
+            </span>
+          </div>
+
+          <ul class="feature-list" style="margin-bottom:20px;">
+            <li>${ICONS.check}<span>Premium study resources &amp; topper revision sheets</span></li>
+            <li>${ICONS.check}<span>Curated exam materials organized by university syllabus</span></li>
+            <li>${ICONS.check}<span>Quality-checked study packs for mid-sem &amp; end-sem prep</span></li>
+          </ul>
+
+          ${
+            statusMsg
+              ? `<div class="alert ${isError ? 'alert-error' : 'alert-success'}">${escapeHtml(statusMsg)}</div>`
+              : ''
+          }
+
+          <form id="waitlist-form">
+            <div class="form-group">
+              <label class="form-label" for="waitlist-email">Get notified when Premium Study Packs launch</label>
+              <input class="form-control" id="waitlist-email" name="email" type="email" value="${escapeHtml(user?.email || '')}" placeholder="you@college.edu" required />
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+              <button type="button" class="btn btn-glass" id="premium-cancel">Close</button>
+              <button type="submit" class="btn btn-accent">Join Early-Access Waitlist</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    const close = () => {
+      modalRoot.innerHTML = '';
+    };
+    modalRoot.querySelector('#premium-close').addEventListener('click', close);
+    modalRoot.querySelector('#premium-cancel').addEventListener('click', close);
+    modalRoot.querySelector('#premium-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'premium-backdrop') close();
+    });
+
+    modalRoot.querySelector('#waitlist-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await joinPremiumWaitlist(e.target.email.value);
+        showToast('Saved! We recorded your early-access interest for the ₹49/mo plan.', 'success');
+        render('You are on the early-access list! No payment has been processed.', false);
+      } catch (err) {
+        render(err.message || 'Please enter a valid email address.', true);
+      }
+    });
+  }
+
+  render();
+}
+
+// --- js/pages/home.js ---
+/**
+ * TEAM EVOLVE — Homepage View
+ */
+function renderHomePage(
+  container,
+  { materials, user, onNavigate, onOpenAuth, onOpenPremium, onPreview, onDownload }
+) {
+  const notesCount = materials.filter((m) => m.category === 'Notes').length;
+  const pyqsCount = materials.filter((m) => m.category === 'PYQs').length;
+  const assignCount = materials.filter((m) => m.category === 'Assignments').length;
+  const totalDownloads = materials.reduce((sum, m) => sum + (m.downloads || 0), 0);
+
+  const recentMaterials = [...materials]
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 3);
+
+  const popularMaterials = [...materials]
+    .sort((a, b) => (b.downloads || 0) - (a.downloads || 0))
+    .slice(0, 3);
+
+  container.innerHTML = `
+    <div class="animate-in">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-shell">
+            <div>
+              <div class="hero-badge">
+                ${ICONS.sparkles}
+                <span>TEAM EVOLVE · Built for College Students</span>
+              </div>
+              <h1 class="hero-title">
+                <span class="gradient-text">Student Notes &amp; Study Material</span> Sharing Platform
+              </h1>
+              <div class="hero-tagline">Learn Together, Grow Together.</div>
+              <p class="hero-desc">
+                Access semester-wise lecture notes, university previous year question papers (PYQs), and solved assignments shared by students across campuses—or upload your own PDFs to help peers excel.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary btn-lg" id="hero-explore-btn">
+                  ${ICONS.search}
+                  <span>Explore Materials</span>
+                </button>
+                <button type="button" class="btn btn-accent btn-lg" id="hero-upload-btn">
+                  ${ICONS.upload}
+                  <span>Upload Notes</span>
+                </button>
+                <button type="button" class="btn btn-glass btn-lg" id="hero-join-btn">
+                  ${user ? 'Open Dashboard' : 'Join Now'}
+                </button>
+              </div>
+
+              <div class="hero-stats">
+                <div>
+                  <div class="hero-stat-val">${materials.length}+</div>
+                  <div class="hero-stat-label">Verified Study PDFs</div>
+                </div>
+                <div>
+                  <div class="hero-stat-val">${totalDownloads.toLocaleString('en-IN')}+</div>
+                  <div class="hero-stat-label">Student Downloads</div>
+                </div>
+                <div>
+                  <div class="hero-stat-val">3 Hubs</div>
+                  <div class="hero-stat-label">Notes · PYQs · Assignments</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="glass-card" style="background:rgba(124,58,237,0.14); border-color:rgba(139,92,246,0.4);">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                  <span class="badge badge-notes">Notes Hub</span>
+                  <span style="font-size:0.8rem; color:var(--cyan-400);">${notesCount} Resources</span>
+                </div>
+                <strong style="font-size:1.05rem;">Subject &amp; Semester Organized PDFs</strong>
+                <p style="margin:6px 0 0; font-size:0.86rem; color:var(--text-secondary);">
+                  Preview notes inline before downloading, filter by university syllabus, and rate helpful material.
+                </p>
+              </div>
+
+              <div class="glass-card" style="background:rgba(6,182,212,0.12); border-color:rgba(34,211,238,0.35);">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                  <span class="badge badge-pyqs">PYQ Archive</span>
+                  <span style="font-size:0.8rem; color:var(--cyan-400);">${pyqsCount} Question Banks</span>
+                </div>
+                <strong style="font-size:1.05rem;">Previous Year Question Papers</strong>
+                <p style="margin:6px 0 0; font-size:0.86rem; color:var(--text-secondary);">
+                  Spot recurring exam patterns across DU, AKTU, GGSIPU, SPPU, Mumbai University &amp; more.
+                </p>
+              </div>
+
+              <div class="glass-card" style="background:rgba(236,72,153,0.12); border-color:rgba(244,114,182,0.35);">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                  <span class="badge badge-assignments">Assignments</span>
+                  <span style="font-size:0.8rem; color:var(--pink-400);">${assignCount} Packs</span>
+                </div>
+                <strong style="font-size:1.05rem;">Assignments &amp; Viva Questions</strong>
+                <p style="margin:6px 0 0; font-size:0.86rem; color:var(--text-secondary);">
+                  Submit stronger lab work with structured reference solutions and important exam questions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Browse By Category</span>
+              <h2 class="section-title">Everything You Need for Every Semester</h2>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" data-cat-jump="All">View All Materials</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="glass-card interactive category-card" data-cat-jump="Notes" role="button" tabindex="0">
+              <div class="category-icon icon-purple">${ICONS.book}</div>
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <h3 style="margin:0; font-family:var(--font-display);">A. Subject Notes</h3>
+                <span class="badge badge-notes">${notesCount} files</span>
+              </div>
+              <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">
+                Subject-wise and university-wise notes with semester filtering, live PDF preview, and instant download.
+              </p>
+            </div>
+
+            <div class="glass-card interactive category-card" data-cat-jump="PYQs" role="button" tabindex="0">
+              <div class="category-icon icon-cyan">${ICONS.fileText}</div>
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <h3 style="margin:0; font-family:var(--font-display);">B. Previous Year Papers</h3>
+                <span class="badge badge-pyqs">${pyqsCount} files</span>
+              </div>
+              <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">
+                University-wise PYQs filtered by course, semester, and subject to boost exam readiness.
+              </p>
+            </div>
+
+            <div class="glass-card interactive category-card" data-cat-jump="Assignments" role="button" tabindex="0">
+              <div class="category-icon icon-pink">${ICONS.clipboard}</div>
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <h3 style="margin:0; font-family:var(--font-display);">C. Assignments</h3>
+                <span class="badge badge-assignments">${assignCount} files</span>
+              </div>
+              <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">
+                Subject-wise assignments, important viva questions, and seamless PDF uploads and downloads.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Added Materials -->
+      <section class="section-sm">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Fresh From Campus</span>
+              <h2 class="section-title">Recently Added Materials</h2>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" data-cat-jump="All">Explore Library</button>
+          </div>
+          <div class="grid-3" id="home-recent-grid">
+            ${recentMaterials.map((m) => renderMaterialCard(m)).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Most Downloaded Materials -->
+      <section class="section-sm">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Student Favorites</span>
+              <h2 class="section-title">Most Downloaded Materials</h2>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" id="home-popular-btn">Sort by Popularity</button>
+          </div>
+          <div class="grid-3" id="home-popular-grid">
+            ${popularMaterials.map((m) => renderMaterialCard(m)).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Educational Announcements -->
+      <section class="section-sm">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Updates &amp; Notices</span>
+              <h2 class="section-title">Educational Announcements</h2>
+            </div>
+          </div>
+          <div class="grid-3">
+            ${ANNOUNCEMENTS.map(
+              (a) => `
+                <div class="glass-card">
+                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                    <span class="badge badge-pyqs">${escapeHtml(a.tag)}</span>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(a.date)}</span>
+                  </div>
+                  <h3 style="margin:0 0 8px; font-size:1.02rem; font-family:var(--font-display);">${escapeHtml(a.title)}</h3>
+                  <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">${escapeHtml(a.detail)}</p>
+                </div>
+              `
+            ).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership Pricing Section -->
+      <section class="section" id="pricing-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Student-Friendly Plans</span>
+              <h2 class="section-title">Simple, Transparent Membership</h2>
+              <p class="section-subtitle">
+                Core note sharing and searching will always stay free. Our proposed Premium tier unlocks curated exam-week packs.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card pricing-card">
+              <div>
+                <span class="badge badge-neutral" style="margin-bottom:12px;">Always Free</span>
+                <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.35rem;">Free Membership</h3>
+                <div class="price-amount">₹0 <span class="price-period">/ forever</span></div>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin:8px 0 18px;">
+                  Everything you need for daily college lectures and semester study.
+                </p>
+                <ul class="feature-list">
+                  <li>${ICONS.check}<span>Browse and search materials across universities</span></li>
+                  <li>${ICONS.check}<span>Upload and share notes, PYQs &amp; assignments</span></li>
+                  <li>${ICONS.check}<span>Basic downloads &amp; inline PDF preview</span></li>
+                  <li>${ICONS.check}<span>Rate and review study resources</span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-glass" id="free-plan-btn">
+                ${user ? 'Active on Your Account' : 'Start Free Today'}
+              </button>
+            </div>
+
+            <div class="glass-card pricing-card featured">
+              <div>
+                <span class="badge badge-premium" style="margin-bottom:12px;">${ICONS.crown} Proposed Plan</span>
+                <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.35rem;">Premium Membership</h3>
+                <div class="price-amount gradient-text">₹49 <span class="price-period">/ month (Proposed)</span></div>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin:8px 0 18px;">
+                  Designed for high-impact exam preparation without breaking a student budget.
+                </p>
+                <ul class="feature-list">
+                  <li>${ICONS.check}<span>Premium study resources &amp; topper summary sheets</span></li>
+                  <li>${ICONS.check}<span>Curated exam materials tailored to university patterns</span></li>
+                  <li>${ICONS.check}<span>Quality-checked study packs verified by TEAM EVOLVE</span></li>
+                  <li>${ICONS.check}<span>All Free Membership features included</span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-accent" id="subscribe-premium-btn">
+                Subscribe — ₹49/month (Proposed)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section-sm">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Got Questions?</span>
+              <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            ${FAQS.map(
+              (f, idx) => `
+                <div class="faq-item ${idx === 0 ? 'open' : ''}">
+                  <button type="button" class="faq-question" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                    <span>${escapeHtml(f.q)}</span>
+                    <span class="faq-chevron" style="transition:transform 0.2s;">${ICONS.chevronDown}</span>
+                  </button>
+                  <div class="faq-answer">${escapeHtml(f.a)}</div>
+                </div>
+              `
+            ).join('')}
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+
+  container.querySelector('#hero-explore-btn').addEventListener('click', () => onNavigate('materials'));
+  container.querySelector('#hero-upload-btn').addEventListener('click', () => onNavigate('upload'));
+  container.querySelector('#hero-join-btn').addEventListener('click', () => {
+    if (user) onNavigate('dashboard');
+    else onOpenAuth('signup');
+  });
+
+  container.querySelectorAll('[data-cat-jump]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const cat = el.getAttribute('data-cat-jump');
+      onNavigate('materials', { category: cat });
+    });
+  });
+
+  container.querySelector('#home-popular-btn').addEventListener('click', () => {
+    onNavigate('materials', { sort: 'downloads' });
+  });
+
+  container.querySelector('#free-plan-btn').addEventListener('click', () => {
+    if (user) onNavigate('dashboard');
+    else onOpenAuth('signup');
+  });
+
+  container.querySelector('#subscribe-premium-btn').addEventListener('click', onOpenPremium);
+
+  container.querySelectorAll('.faq-question').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+
+  bindMaterialCardActions(container, { onPreview, onDownload });
+}
+
+// --- js/pages/materials.js ---
+/**
+ * TEAM EVOLVE — Study Material Explorer (Notes, PYQs, Assignments + Search & Filters)
+ */
+function renderMaterialsPage(
+  container,
+  { materials, filterState, onFilterChange, onNavigate, onPreview, onDownload }
+) {
+  // Include any custom universities added by student uploads
+  const dynamicUniversities = Array.from(
+    new Set([...UNIVERSITIES, ...materials.map((m) => m.university).filter(Boolean)])
+  );
+
+  function getFilteredMaterials() {
+    const q = (filterState.query || '').trim().toLowerCase();
+    return materials
+      .filter((m) => {
+        if (filterState.category && filterState.category !== 'All' && m.category !== filterState.category) {
+          return false;
+        }
+        if (filterState.university && m.university !== filterState.university) return false;
+        if (filterState.course && m.course !== filterState.course) return false;
+        if (filterState.semester && m.semester !== filterState.semester) return false;
+        if (q) {
+          const haystack = [
+            m.title,
+            m.subject,
+            m.university,
+            m.course,
+            m.semester,
+            m.category,
+            m.description,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        if (filterState.sort === 'downloads') return (b.downloads || 0) - (a.downloads || 0);
+        if (filterState.sort === 'rating') return (b.avgRating || 0) - (a.avgRating || 0);
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+  }
+
+  function renderResultsOnly() {
+    const list = getFilteredMaterials();
+    const countEl = container.querySelector('#materials-count-label');
+    const gridEl = container.querySelector('#materials-results-grid');
+    if (countEl) {
+      countEl.textContent = `Showing ${list.length} of ${materials.length} resources`;
+    }
+    if (!gridEl) return;
+
+    if (list.length === 0) {
+      gridEl.innerHTML = `
+        <div class="empty-state" style="grid-column:1 / -1;">
+          <h3 style="margin:0 0 8px; font-family:var(--font-display);">No study materials matched your filters</h3>
+          <p style="margin:0 0 16px; color:var(--text-muted);">
+            Try clearing a filter, searching a broader subject name, or upload the first resource for this subject!
+          </p>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-glass btn-sm" id="empty-reset-btn">Reset Filters</button>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-upload-btn">Upload Material</button>
+          </div>
+        </div>
+      `;
+      gridEl.querySelector('#empty-reset-btn')?.addEventListener('click', resetFilters);
+      gridEl.querySelector('#empty-upload-btn')?.addEventListener('click', () => onNavigate('upload'));
+      return;
+    }
+
+    gridEl.innerHTML = list.map((m) => renderMaterialCard(m)).join('');
+    bindMaterialCardActions(gridEl, { onPreview, onDownload });
+  }
+
+  function resetFilters() {
+    onFilterChange({
+      query: '',
+      category: 'All',
+      university: '',
+      course: '',
+      semester: '',
+      sort: 'recent',
+    });
+    renderMaterialsPage(container, {
+      materials,
+      filterState,
+      onFilterChange,
+      onNavigate,
+      onPreview,
+      onDownload,
+    });
+  }
+
+  const sectionDescriptions = {
+    All: 'Search across subject-wise notes, university previous year question papers, and assignments.',
+    Notes: 'A. Notes — Subject-wise and university-wise notes with semester filtering, PDF preview, and download.',
+    PYQs: 'B. Previous Year Question Papers — University-wise PYQs filtered by course, semester, and subject.',
+    Assignments: 'C. Assignments — Subject-wise assignments, important questions, and PDF uploads/downloads.',
+  };
+
+  container.innerHTML = `
+    <div class="container section-sm animate-in">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Study Material Library</span>
+          <h1 class="section-title">Explore Notes, PYQs &amp; Assignments</h1>
+          <p class="section-subtitle" id="mat-section-desc">
+            ${escapeHtml(sectionDescriptions[filterState.category || 'All'])}
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="mat-page-upload-btn">
+          ${ICONS.upload}
+          <span>Upload Study Material</span>
+        </button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px;">
+        <div class="tab-pills" role="tablist" aria-label="Study Material Categories">
+          <button type="button" class="tab-pill ${filterState.category === 'All' ? 'active' : ''}" data-cat-tab="All">All Materials</button>
+          <button type="button" class="tab-pill ${filterState.category === 'Notes' ? 'active' : ''}" data-cat-tab="Notes">Notes</button>
+          <button type="button" class="tab-pill ${filterState.category === 'PYQs' ? 'active' : ''}" data-cat-tab="PYQs">Previous Year Papers</button>
+          <button type="button" class="tab-pill ${filterState.category === 'Assignments' ? 'active' : ''}" data-cat-tab="Assignments">Assignments</button>
+        </div>
+        <span id="materials-count-label" style="font-size:0.88rem; color:var(--text-muted);"></span>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="glass-card filter-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">${ICONS.search}</span>
+          <input
+            type="search"
+            id="mat-search-input"
+            class="search-input"
+            value="${escapeHtml(filterState.query || '')}"
+            placeholder="Search by subject name, university, course, semester, or topic (e.g., DBMS, AKTU, Semester 4)..."
+          />
+        </div>
+
+        <div class="filters-grid">
+          <select class="form-control" id="filter-university" aria-label="Filter by University">
+            ${renderOptions(dynamicUniversities, filterState.university, 'All Universities')}
+          </select>
+
+          <select class="form-control" id="filter-course" aria-label="Filter by Course">
+            ${renderOptions(COURSES, filterState.course, 'All Courses')}
+          </select>
+
+          <select class="form-control" id="filter-semester" aria-label="Filter by Semester">
+            ${renderOptions(SEMESTERS, filterState.semester, 'All Semesters')}
+          </select>
+
+          <select class="form-control" id="filter-category" aria-label="Filter by Category">
+            ${renderOptions(['Notes', 'PYQs', 'Assignments'], filterState.category === 'All' ? '' : filterState.category, 'All Categories')}
+          </select>
+
+          <select class="form-control" id="filter-sort" aria-label="Sort Materials">
+            <option value="recent" ${filterState.sort === 'recent' ? 'selected' : ''}>Sort: Most Recent</option>
+            <option value="downloads" ${filterState.sort === 'downloads' ? 'selected' : ''}>Sort: Most Downloaded</option>
+            <option value="rating" ${filterState.sort === 'rating' ? 'selected' : ''}>Sort: Highest Rated</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-glass btn-sm" id="reset-filters-btn">Clear All Filters</button>
+        </div>
+      </div>
+
+      <!-- Results Grid -->
+      <div class="grid-3" id="materials-results-grid"></div>
+    </div>
+  `;
+
+  container.querySelector('#mat-page-upload-btn').addEventListener('click', () => onNavigate('upload'));
+  container.querySelector('#reset-filters-btn').addEventListener('click', resetFilters);
+
+  const searchInput = container.querySelector('#mat-search-input');
+  searchInput.addEventListener('input', (e) => {
+    onFilterChange({ query: e.target.value });
+    renderResultsOnly();
+  });
+
+  container.querySelectorAll('[data-cat-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.getAttribute('data-cat-tab');
+      onFilterChange({ category: cat });
+      container.querySelectorAll('[data-cat-tab]').forEach((t) => {
+        t.classList.toggle('active', t.getAttribute('data-cat-tab') === cat);
+      });
+      const catSelect = container.querySelector('#filter-category');
+      if (catSelect) catSelect.value = cat === 'All' ? '' : cat;
+      const descEl = container.querySelector('#mat-section-desc');
+      if (descEl) descEl.textContent = sectionDescriptions[cat] || sectionDescriptions.All;
+      renderResultsOnly();
+    });
+  });
+
+  container.querySelector('#filter-university').addEventListener('change', (e) => {
+    onFilterChange({ university: e.target.value });
+    renderResultsOnly();
+  });
+
+  container.querySelector('#filter-course').addEventListener('change', (e) => {
+    onFilterChange({ course: e.target.value });
+    renderResultsOnly();
+  });
+
+  container.querySelector('#filter-semester').addEventListener('change', (e) => {
+    onFilterChange({ semester: e.target.value });
+    renderResultsOnly();
+  });
+
+  container.querySelector('#filter-category').addEventListener('change', (e) => {
+    const val = e.target.value || 'All';
+    onFilterChange({ category: val });
+    container.querySelectorAll('[data-cat-tab]').forEach((t) => {
+      t.classList.toggle('active', t.getAttribute('data-cat-tab') === val);
+    });
+    renderResultsOnly();
+  });
+
+  container.querySelector('#filter-sort').addEventListener('change', (e) => {
+    onFilterChange({ sort: e.target.value });
+    renderResultsOnly();
+  });
+
+  renderResultsOnly();
+}
+
+// --- js/pages/dashboard.js ---
+/**
+ * TEAM EVOLVE — Student Dashboard Page
+ */
+function renderDashboardPage(
+  container,
+  { user, materials, onNavigate, onOpenAuth, onPreview, onDownload }
+) {
+  if (!user) {
+    container.innerHTML = `
+      <div class="container section animate-in">
+        <div class="glass-card" style="max-width:640px; margin:0 auto; text-align:center; padding:42px 28px;">
+          <span class="badge badge-notes" style="margin-bottom:14px;">Student Dashboard</span>
+          <h1 style="margin:0 0 10px; font-family:var(--font-display);">Log In to Access Your Student Dashboard</h1>
+          <p style="color:var(--text-secondary); margin:0 0 24px;">
+            Create a free student account with your University, Course, and Semester to get a personalized dashboard, quick uploads, and saved contribution stats.
+          </p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="dash-login-btn">Login</button>
+            <button type="button" class="btn btn-accent" id="dash-signup-btn">Sign Up Free</button>
+            <button type="button" class="btn btn-glass" id="dash-browse-btn">Browse Public Materials</button>
+          </div>
+        </div>
+      </div>
+    `;
+    container.querySelector('#dash-login-btn').addEventListener('click', () => onOpenAuth('login'));
+    container.querySelector('#dash-signup-btn').addEventListener('click', () => onOpenAuth('signup'));
+    container.querySelector('#dash-browse-btn').addEventListener('click', () => onNavigate('materials'));
+    return;
+  }
+
+  const recentMaterials = [...materials]
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 4);
+
+  const popularNotesAndPyqs = [...materials]
+    .filter((m) => m.category === 'Notes' || m.category === 'PYQs')
+    .sort((a, b) => (b.downloads || 0) - (a.downloads || 0))
+    .slice(0, 4);
+
+  const myUploads = materials.filter((m) => m.uploaderId === user.id);
+  const notesCount = materials.filter((m) => m.category === 'Notes').length;
+  const pyqsCount = materials.filter((m) => m.category === 'PYQs').length;
+  const assignCount = materials.filter((m) => m.category === 'Assignments').length;
+
+  container.innerHTML = `
+    <div class="container section-sm animate-in">
+      <!-- Welcome Banner -->
+      <div class="dashboard-banner">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="badge badge-pyqs">${escapeHtml(user.course)}</span>
+            <span class="badge badge-notes">${escapeHtml(user.semester)}</span>
+            <span class="badge badge-neutral">${escapeHtml(user.university)}</span>
+          </div>
+          <h1 style="margin:0 0 6px; font-family:var(--font-display); font-size:clamp(1.5rem, 2.5vw, 2.1rem);">
+            Welcome back, <span class="gradient-text">${escapeHtml(user.name)}</span>!
+          </h1>
+          <p style="margin:0; color:var(--text-secondary); font-size:0.95rem;">
+            Ready for your next lecture or exam? Search study packs, download PYQs, or share your notes below.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="dash-quick-upload">
+            ${ICONS.upload}
+            <span>Quick Upload</span>
+          </button>
+          <button type="button" class="btn btn-glass" id="dash-profile-btn">
+            ${ICONS.user}
+            <span>My Profile (${myUploads.length} uploads)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Search Bar -->
+      <form class="glass-card" id="dash-search-form" style="margin-bottom:24px; padding:16px;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="search-input-wrap" style="flex:1; min-width:240px;">
+            <span class="search-icon">${ICONS.search}</span>
+            <input type="search" id="dash-search-input" class="search-input" placeholder="Search study materials by subject, university, course, or semester..." />
+          </div>
+          <button type="submit" class="btn btn-primary">Search Library</button>
+        </div>
+      </form>
+
+      <!-- Quick Categories -->
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="glass-card interactive category-card" data-dash-cat="Notes" role="button" tabindex="0">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div class="category-icon icon-purple">${ICONS.book}</div>
+            <span class="badge badge-notes">${notesCount} Notes</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-display);">Notes</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">Subject &amp; semester lecture notes</p>
+        </div>
+
+        <div class="glass-card interactive category-card" data-dash-cat="PYQs" role="button" tabindex="0">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div class="category-icon icon-cyan">${ICONS.fileText}</div>
+            <span class="badge badge-pyqs">${pyqsCount} Papers</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-display);">Previous Year Papers</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">University-wise exam question papers</p>
+        </div>
+
+        <div class="glass-card interactive category-card" data-dash-cat="Assignments" role="button" tabindex="0">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div class="category-icon icon-pink">${ICONS.clipboard}</div>
+            <span class="badge badge-assignments">${assignCount} Files</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-display);">Assignments</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">Important questions &amp; lab solutions</p>
+        </div>
+      </div>
+
+      <!-- Main Split: Materials + Announcements -->
+      <div class="dashboard-split">
+        <div style="display:flex; flex-direction:column; gap:28px;">
+          <div>
+            <div class="section-header" style="margin-bottom:16px;">
+              <h2 style="margin:0; font-family:var(--font-display); font-size:1.3rem;">Recently Uploaded Materials</h2>
+              <button type="button" class="btn btn-glass btn-sm" id="dash-see-all-recent">View All</button>
+            </div>
+            <div class="grid-2" id="dash-recent-grid">
+              ${recentMaterials.map((m) => renderMaterialCard(m)).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="section-header" style="margin-bottom:16px;">
+              <h2 style="margin:0; font-family:var(--font-display); font-size:1.3rem;">Popular Notes &amp; PYQs</h2>
+              <button type="button" class="btn btn-glass btn-sm" id="dash-see-popular">View Popular</button>
+            </div>
+            <div class="grid-2" id="dash-popular-grid">
+              ${popularNotesAndPyqs.map((m) => renderMaterialCard(m)).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside style="display:flex; flex-direction:column; gap:20px;">
+          <div class="glass-card">
+            <h3 style="margin:0 0 12px; font-family:var(--font-display); font-size:1.1rem; display:flex; align-items:center; gap:8px;">
+              ${ICONS.bell}
+              <span>Educational Announcements</span>
+            </h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${ANNOUNCEMENTS.map(
+                (a) => `
+                  <div class="announcement-card">
+                    <div>
+                      <span class="badge badge-pyqs" style="margin-bottom:6px;">${escapeHtml(a.tag)}</span>
+                      <div style="font-weight:600; font-size:0.9rem; margin-bottom:4px;">${escapeHtml(a.title)}</div>
+                      <p style="margin:0; font-size:0.82rem; color:var(--text-muted);">${escapeHtml(a.detail)}</p>
+                    </div>
+                  </div>
+                `
+              ).join('')}
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="margin:0 0 8px; font-family:var(--font-display); font-size:1.05rem;">Your Contributions</h3>
+            <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-secondary);">
+              You have uploaded <strong>${myUploads.length}</strong> study material${myUploads.length === 1 ? '' : 's'} so far.
+            </p>
+            <button type="button" class="btn btn-accent btn-sm" style="width:100%;" id="dash-upload-side-btn">
+              ${ICONS.upload}
+              <span>Share Notes With Peers</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
+
+  container.querySelector('#dash-quick-upload').addEventListener('click', () => onNavigate('upload'));
+  container.querySelector('#dash-upload-side-btn').addEventListener('click', () => onNavigate('upload'));
+  container.querySelector('#dash-profile-btn').addEventListener('click', () => onNavigate('profile'));
+  container.querySelector('#dash-see-all-recent').addEventListener('click', () => onNavigate('materials'));
+  container.querySelector('#dash-see-popular').addEventListener('click', () => onNavigate('materials', { sort: 'downloads' }));
+
+  container.querySelector('#dash-search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = container.querySelector('#dash-search-input').value;
+    onNavigate('materials', { query: q });
+  });
+
+  container.querySelectorAll('[data-dash-cat]').forEach((card) => {
+    card.addEventListener('click', () => {
+      onNavigate('materials', { category: card.getAttribute('data-dash-cat') });
+    });
+  });
+
+  bindMaterialCardActions(container, { onPreview, onDownload });
+}
+
+// --- js/pages/upload.js ---
+/**
+ * TEAM EVOLVE — Upload Study Material Page
+ */
+function renderUploadPage(
+  container,
+  { user, onOpenAuth, onUploaded, onNavigate, showToast }
+) {
+  let selectedFile = null;
+  let errorMsg = '';
+
+  function render() {
+    const defaultUniv =
+      user && UNIVERSITIES.includes(user.university) ? user.university : '';
+    const isCustomUniv = user && user.university && !UNIVERSITIES.includes(user.university);
+
+    container.innerHTML = `
+      <div class="container section-sm animate-in">
+        <div style="max-width:780px; margin:0 auto;">
+          <div class="section-header" style="margin-bottom:22px;">
+            <div>
+              <span class="section-eyebrow">Contribute to Community</span>
+              <h1 class="section-title">Upload Study Material</h1>
+              <p class="section-subtitle">
+                Share Notes, Previous Year Question Papers (PYQs), or Assignments with college students across campuses.
+              </p>
+            </div>
+          </div>
+
+          ${
+            !user
+              ? `
+                <div class="glass-card" style="text-align:center; padding:38px 24px;">
+                  <h2 style="margin:0 0 8px; font-family:var(--font-display);">Student Login Required to Upload</h2>
+                  <p style="margin:0 0 20px; color:var(--text-secondary);">
+                    Please log in or create a free student account so your uploaded materials are properly credited and saved to your profile.
+                  </p>
+                  <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary" id="upload-auth-login">Login</button>
+                    <button type="button" class="btn btn-accent" id="upload-auth-signup">Join Now (Free)</button>
+                  </div>
+                </div>
+              `
+              : `
+                <form class="glass-card" id="upload-material-form" novalidate>
+                  ${errorMsg ? `<div class="alert alert-error">${escapeHtml(errorMsg)}</div>` : ''}
+
+                  <div class="form-group">
+                    <label class="form-label" for="up-title">Material Title *</label>
+                    <input class="form-control" id="up-title" name="title" type="text" placeholder="e.g., Data Structures Unit 1–3 Complete Notes" required />
+                  </div>
+
+                  <div class="grid-2" style="gap:14px;">
+                    <div class="form-group">
+                      <label class="form-label" for="up-category">Material Category *</label>
+                      <select class="form-control" id="up-category" name="category" required>
+                        ${renderOptions(CATEGORIES, '', 'Select Category (Notes / PYQs / Assignments)')}
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="up-subject">Subject Name *</label>
+                      <input class="form-control" id="up-subject" name="subject" type="text" placeholder="e.g., Operating Systems" required />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="up-univ">University Name *</label>
+                    <select class="form-control" id="up-univ" name="universitySelect" required>
+                      ${renderOptions(
+                        [...UNIVERSITIES, 'Other (Enter manually)'],
+                        isCustomUniv ? 'Other (Enter manually)' : defaultUniv,
+                        'Select University'
+                      )}
+                    </select>
+                  </div>
+
+                  <div class="form-group" id="up-univ-other-wrap" style="display:${isCustomUniv ? 'flex' : 'none'};">
+                    <label class="form-label" for="up-univ-other">Enter University / College Name *</label>
+                    <input class="form-control" id="up-univ-other" name="universityOther" type="text" value="${isCustomUniv ? escapeHtml(user.university) : ''}" placeholder="Enter your University or College" />
+                  </div>
+
+                  <div class="grid-2" style="gap:14px;">
+                    <div class="form-group">
+                      <label class="form-label" for="up-course">Course *</label>
+                      <select class="form-control" id="up-course" name="course" required>
+                        ${renderOptions(COURSES, user.course || '', 'Select Course')}
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="up-semester">Semester *</label>
+                      <select class="form-control" id="up-semester" name="semester" required>
+                        ${renderOptions(SEMESTERS, user.semester || '', 'Select Semester')}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="up-desc">Description *</label>
+                    <textarea class="form-control" id="up-desc" name="description" placeholder="Describe the units, exam year, or topics included in this file..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="up-file">PDF or Document Upload * (.pdf, .doc, .docx — Max 20 MB)</label>
+                    <div class="dropzone" id="up-dropzone" tabindex="0" role="button" aria-label="Choose a PDF or document file to upload">
+                      <input type="file" id="up-file" name="file" accept=".pdf,.doc,.docx,application/pdf" class="sr-only" />
+                      <div style="color:var(--cyan-400); margin-bottom:8px; display:flex; justify-content:center;">${ICONS.upload}</div>
+                      <div id="up-file-label" style="font-weight:600; font-size:0.95rem;">
+                        ${
+                          selectedFile
+                            ? `Selected: ${escapeHtml(selectedFile.name)} (${escapeHtml(formatBytes(selectedFile.size))})`
+                            : 'Click to select a PDF/Document or drag & drop it here'
+                        }
+                      </div>
+                      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+                        PDF files support instant in-browser preview before downloading.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:10px;">
+                    <button type="button" class="btn btn-glass" id="up-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="up-submit-btn">
+                      ${ICONS.upload}
+                      <span>Upload Study Material</span>
+                    </button>
+                  </div>
+                </form>
+              `
+          }
+        </div>
+      </div>
+    `;
+
+    if (!user) {
+      container.querySelector('#upload-auth-login').addEventListener('click', () => onOpenAuth('login'));
+      container.querySelector('#upload-auth-signup').addEventListener('click', () => onOpenAuth('signup'));
+      return;
+    }
+
+    const univSelect = container.querySelector('#up-univ');
+    const otherWrap = container.querySelector('#up-univ-other-wrap');
+    univSelect.addEventListener('change', () => {
+      otherWrap.style.display = univSelect.value === 'Other (Enter manually)' ? 'flex' : 'none';
+    });
+
+    const dropzone = container.querySelector('#up-dropzone');
+    const fileInput = container.querySelector('#up-file');
+    const fileLabel = container.querySelector('#up-file-label');
+
+    function setChosenFile(f) {
+      selectedFile = f || null;
+      if (selectedFile) {
+        fileLabel.textContent = `Selected: ${selectedFile.name} (${formatBytes(selectedFile.size)})`;
+      } else {
+        fileLabel.textContent = 'Click to select a PDF/Document or drag & drop it here';
+      }
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener('change', () => {
+      setChosenFile(fileInput.files?.[0]);
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('drag-over');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('drag-over');
+      const dropped = e.dataTransfer?.files?.[0];
+      if (dropped) setChosenFile(dropped);
+    });
+
+    container.querySelector('#up-cancel-btn').addEventListener('click', () => onNavigate('materials'));
+
+    container.querySelector('#upload-material-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = container.querySelector('#up-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving to Library...';
+
+      try {
+        const university =
+          form.universitySelect.value === 'Other (Enter manually)'
+            ? form.universityOther.value
+            : form.universitySelect.value;
+
+        const created = await uploadMaterial(
+          {
+            title: form.title.value,
+            category: form.category.value,
+            subject: form.subject.value,
+            university,
+            course: form.course.value,
+            semester: form.semester.value,
+            description: form.description.value,
+          },
+          selectedFile,
+          user
+        );
+
+        showToast(`"${created.title}" uploaded and saved to ${created.category}!`, 'success');
+        await onUploaded(created);
+      } catch (err) {
+        errorMsg = err.message || 'Upload failed. Please verify all fields and file format.';
+        render();
+      }
+    });
+  }
+
+  render();
+}
+
+// --- js/pages/profile.js ---
+/**
+ * TEAM EVOLVE — Student Profile Page
+ */
+function renderProfilePage(
+  container,
+  { user, materials, onUserUpdated, onMaterialsChanged, onNavigate, onOpenAuth, onPreview, onDownload, showToast }
+) {
+  if (!user) {
+    container.innerHTML = `
+      <div class="container section animate-in">
+        <div class="glass-card" style="max-width:560px; margin:0 auto; text-align:center; padding:38px 24px;">
+          <h1 style="margin:0 0 10px; font-family:var(--font-display);">Student Profile</h1>
+          <p style="color:var(--text-secondary); margin:0 0 20px;">
+            Log in or sign up to view your academic profile and manage your uploaded study materials.
+          </p>
+          <button type="button" class="btn btn-primary" id="prof-login-btn">Login / Sign Up</button>
+        </div>
+      </div>
+    `;
+    container.querySelector('#prof-login-btn').addEventListener('click', () => onOpenAuth('login'));
+    return;
+  }
+
+  const myUploads = materials.filter((m) => m.uploaderId === user.id);
+  const totalDownloadsOnMine = myUploads.reduce((sum, m) => sum + (m.downloads || 0), 0);
+  const isCustomUniv = user.university && !UNIVERSITIES.includes(user.university);
+
+  container.innerHTML = `
+    <div class="container section-sm animate-in">
+      <div class="dashboard-split">
+        <!-- Profile Details & Edit Form -->
+        <div>
+          <div class="glass-card" style="margin-bottom:24px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px;">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="team-avatar" style="width:62px; height:62px; font-size:1.25rem;">
+                  ${escapeHtml(user.name.slice(0, 2).toUpperCase())}
+                </div>
+                <div>
+                  <h1 style="margin:0; font-family:var(--font-display); font-size:1.4rem;">${escapeHtml(user.name)}</h1>
+                  <div style="color:var(--text-muted); font-size:0.88rem;">${escapeHtml(user.email)}</div>
+                </div>
+              </div>
+              <span class="badge badge-pyqs">${escapeHtml(user.plan || 'Free Membership (₹0)')}</span>
+            </div>
+
+            <div id="profile-feedback"></div>
+
+            <form id="profile-edit-form">
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input class="form-control" id="prof-name" name="name" type="text" value="${escapeHtml(user.name)}" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prof-univ">University / College</label>
+                <select class="form-control" id="prof-univ" name="universitySelect" required>
+                  ${renderOptions(
+                    [...UNIVERSITIES, 'Other (Enter manually)'],
+                    isCustomUniv ? 'Other (Enter manually)' : user.university,
+                    'Select University'
+                  )}
+                </select>
+              </div>
+
+              <div class="form-group" id="prof-univ-other-wrap" style="display:${isCustomUniv ? 'flex' : 'none'};">
+                <label class="form-label" for="prof-univ-other">Custom University Name</label>
+                <input class="form-control" id="prof-univ-other" name="universityOther" type="text" value="${isCustomUniv ? escapeHtml(user.university) : ''}" />
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="prof-course">Course</label>
+                  <select class="form-control" id="prof-course" name="course" required>
+                    ${renderOptions(COURSES, user.course)}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-sem">Semester</label>
+                  <select class="form-control" id="prof-sem" name="semester" required>
+                    ${renderOptions(SEMESTERS, user.semester)}
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+            </form>
+          </div>
+
+          <!-- Uploaded Materials -->
+          <div class="section-header" style="margin-bottom:14px;">
+            <h2 style="margin:0; font-family:var(--font-display); font-size:1.3rem;">My Uploaded Materials (${myUploads.length})</h2>
+            <button type="button" class="btn btn-glass btn-sm" id="prof-upload-btn">${ICONS.upload}<span>Upload New</span></button>
+          </div>
+
+          <div class="grid-2" id="prof-uploads-grid">
+            ${
+              myUploads.length === 0
+                ? `
+                  <div class="empty-state" style="grid-column:1 / -1;">
+                    <p style="margin:0 0 12px; color:var(--text-muted);">You haven’t uploaded any study materials yet.</p>
+                    <button type="button" class="btn btn-primary btn-sm" id="prof-first-upload">Upload Your First Notes</button>
+                  </div>
+                `
+                : myUploads.map((m) => renderMaterialCard(m, { showDelete: true })).join('')
+            }
+          </div>
+        </div>
+
+        <!-- Account Summary Sidebar -->
+        <aside>
+          <div class="glass-card">
+            <h3 style="margin:0 0 12px; font-family:var(--font-display);">Contribution Summary</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="announcement-card" style="justify-content:space-between;">
+                <span style="color:var(--text-secondary);">Shared Files</span>
+                <strong>${myUploads.length}</strong>
+              </div>
+              <div class="announcement-card" style="justify-content:space-between;">
+                <span style="color:var(--text-secondary);">Total Downloads Earned</span>
+                <strong>${totalDownloadsOnMine}</strong>
+              </div>
+              <div class="announcement-card" style="justify-content:space-between;">
+                <span style="color:var(--text-secondary);">Membership Tier</span>
+                <span class="badge badge-neutral">Free ₹0</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
+
+  const univSelect = container.querySelector('#prof-univ');
+  const otherWrap = container.querySelector('#prof-univ-other-wrap');
+  univSelect.addEventListener('change', () => {
+    otherWrap.style.display = univSelect.value === 'Other (Enter manually)' ? 'flex' : 'none';
+  });
+
+  container.querySelector('#prof-upload-btn').addEventListener('click', () => onNavigate('upload'));
+  container.querySelector('#prof-first-upload')?.addEventListener('click', () => onNavigate('upload'));
+
+  container.querySelector('#profile-edit-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const feedback = container.querySelector('#profile-feedback');
+    try {
+      const university =
+        form.universitySelect.value === 'Other (Enter manually)'
+          ? form.universityOther.value
+          : form.universitySelect.value;
+
+      const updated = await updateUserProfile(user.id, {
+        name: form.name.value,
+        university,
+        course: form.course.value,
+        semester: form.semester.value,
+      });
+      feedback.innerHTML = `<div class="alert alert-success">Profile updated successfully!</div>`;
+      showToast('Student profile saved.', 'success');
+      onUserUpdated(updated);
+    } catch (err) {
+      feedback.innerHTML = `<div class="alert alert-error">${escapeHtml(err.message)}</div>`;
+    }
+  });
+
+  bindMaterialCardActions(container, {
+    onPreview,
+    onDownload,
+    onDelete: async (matId) => {
+      try {
+        await deleteMaterial(matId, user.id);
+        showToast('Material removed from library.', 'info');
+        await onMaterialsChanged();
+      } catch (err) {
+        showToast(err.message || 'Could not delete material.', 'error');
+      }
+    },
+  });
+}
+
+// --- js/pages/about.js ---
+/**
+ * TEAM EVOLVE — About Us & Team Members Page
+ */
+function renderAboutPage(container, { onNavigate }) {
+  container.innerHTML = `
+    <div class="container section-sm animate-in">
+      <div class="glass-card" style="padding:36px; margin-bottom:32px; background:var(--grad-brand-soft); border-color:var(--border-bright);">
+        <span class="section-eyebrow">About TEAM EVOLVE</span>
+        <h1 class="section-title" style="margin-bottom:12px;">Empowering Students to Learn Together, Grow Together.</h1>
+        <p style="margin:0; max-width:780px; color:var(--text-secondary); font-size:1.02rem;">
+          <strong>TEAM EVOLVE</strong> was founded with a straightforward student mission: no college student should struggle before exams because reliable notes, previous year question papers, or assignment guidance are scattered across closed groups. Our platform brings university-wise study materials together in one fast, student-friendly hub.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
+          <button type="button" class="btn btn-primary" id="about-explore-btn">Explore Study Materials</button>
+          <button type="button" class="btn btn-glass" id="about-contact-btn">Contact Our Team</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Leadership &amp; Core Team</span>
+          <h2 class="section-title">Meet Team Evolve</h2>
+          <p class="section-subtitle">
+            The student leaders building, curating, and scaling the TEAM EVOLVE educational ecosystem.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-5" style="margin-bottom:36px;">
+        ${TEAM_MEMBERS.map(
+          (member) => `
+            <article class="glass-card interactive team-card">
+              <div class="team-avatar" style="background:${member.gradient};">${escapeHtml(member.initials)}</div>
+              <div>
+                <h3 style="margin:0 0 4px; font-family:var(--font-display); font-size:1.08rem;">${escapeHtml(member.name)}</h3>
+                <span class="badge badge-pyqs" style="margin-bottom:10px;">${escapeHtml(member.role)}</span>
+                <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">${escapeHtml(member.bio)}</p>
+              </div>
+            </article>
+          `
+        ).join('')}
+      </div>
+
+      <div class="grid-3">
+        <div class="glass-card">
+          <div class="category-icon icon-purple" style="margin-bottom:12px;">${ICONS.book}</div>
+          <h3 style="margin:0 0 6px; font-family:var(--font-display);">Peer-First Quality</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+            Every note, PYQ, and assignment includes ratings and reviews from real students so the most helpful study packs rise to the top.
+          </p>
+        </div>
+        <div class="glass-card">
+          <div class="category-icon icon-cyan" style="margin-bottom:12px;">${ICONS.search}</div>
+          <h3 style="margin:0 0 6px; font-family:var(--font-display);">University-Wise Structure</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+            Organized around actual Indian university syllabi, courses, and semesters so you find relevant material in seconds.
+          </p>
+        </div>
+        <div class="glass-card">
+          <div class="category-icon icon-pink" style="margin-bottom:12px;">${ICONS.sparkles}</div>
+          <h3 style="margin:0 0 6px; font-family:var(--font-display);">Accessible Always</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+            Free browsing, sharing, and downloads for every student, with an optional proposed ₹49/month curated exam pack tier.
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.querySelector('#about-explore-btn').addEventListener('click', () => onNavigate('materials'));
+  container.querySelector('#about-contact-btn').addEventListener('click', () => onNavigate('contact'));
+}
+
+// --- js/pages/contact.js ---
+/**
+ * TEAM EVOLVE — Contact Us Page
+ */
+function renderContactPage(container, { user, showToast }) {
+  let statusHtml = '';
+
+  function render() {
+    container.innerHTML = `
+      <div class="container section-sm animate-in">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Get In Touch</span>
+            <h1 class="section-title">Contact TEAM EVOLVE</h1>
+            <p class="section-subtitle">
+              Have feedback, want to request notes for your university, or partner with TEAM EVOLVE? Send us a message below.
+            </p>
+          </div>
+        </div>
+
+        <div class="dashboard-split">
+          <form class="glass-card" id="contact-form" novalidate>
+            ${statusHtml}
+            <div class="grid-2" style="gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="con-name">Your Name *</label>
+                <input class="form-control" id="con-name" name="name" type="text" value="${escapeHtml(user?.name || '')}" placeholder="Full name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="con-email">Email Address *</label>
+                <input class="form-control" id="con-email" name="email" type="email" value="${escapeHtml(user?.email || '')}" placeholder="you@college.edu" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="con-subject">Subject *</label>
+              <input class="form-control" id="con-subject" name="subject" type="text" placeholder="e.g., Requesting Semester 5 PYQs for AKTU" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="con-message">Message *</label>
+              <textarea class="form-control" id="con-message" name="message" placeholder="Write your message or query here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="con-submit-btn">Send Message</button>
+          </form>
+
+          <aside style="display:flex; flex-direction:column; gap:18px;">
+            <div class="glass-card">
+              <h3 style="margin:0 0 10px; font-family:var(--font-display);">Direct Channels</h3>
+              <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-secondary);">
+                We review student queries, campus ambassador applications, and university catalog suggestions regularly.
+              </p>
+              <div style="display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+                <div class="announcement-card" style="justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Support Email</span>
+                  <span>support@teamevolve.edu</span>
+                </div>
+                <div class="announcement-card" style="justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Platform</span>
+                  <span>TEAM EVOLVE EdTech</span>
+                </div>
+                <div class="announcement-card" style="justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Motto</span>
+                  <span class="gradient-text" style="font-weight:700;">Learn Together, Grow Together.</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    container.querySelector('#contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = container.querySelector('#con-submit-btn');
+      btn.disabled = true;
+      try {
+        await submitContactMessage({
+          name: form.name.value,
+          email: form.email.value,
+          subject: form.subject.value,
+          message: form.message.value,
+        });
+        statusHtml = `<div class="alert alert-success">Thank you! Your message has been saved and received by TEAM EVOLVE.</div>`;
+        showToast('Message submitted successfully!', 'success');
+        render();
+      } catch (err) {
+        statusHtml = `<div class="alert alert-error">${escapeHtml(err.message || 'Please check all fields.')}</div>`;
+        render();
+      }
+    });
+  }
+
+  render();
+}
+
+// --- js/main.js ---
+/**
+ * TEAM EVOLVE — Application Entry, Routing & State Controller
+ */
+const VALID_ROUTES = ['home', 'materials', 'dashboard', 'upload', 'profile', 'about', 'contact'];
+
+const state = {
+  route: 'home',
+  user: null,
+  materials: [],
+  filterState: {
+    query: '',
+    category: 'All',
+    university: '',
+    course: '',
+    semester: '',
+    sort: 'recent',
+  },
+};
+
+const navbarRoot = document.getElementById('navbar-root');
+const appRoot = document.getElementById('app-root');
+const footerRoot = document.getElementById('footer-root');
+const modalRoot = document.getElementById('modal-root');
+const toastRoot = document.getElementById('toast-root');
+
+function showToast(message, type = 'info') {
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+  toastRoot.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    toast.style.transition = 'all 0.25s ease';
+    setTimeout(() => toast.remove(), 260);
+  }, 3600);
+}
+
+function parseRouteFromHash() {
+  const hash = window.location.hash.replace(/^#/, '').trim();
+  return VALID_ROUTES.includes(hash) ? hash : 'home';
+}
+
+function navigate(route, options = {}) {
+  const target = VALID_ROUTES.includes(route) ? route : 'home';
+  state.route = target;
+
+  if (options && target === 'materials') {
+    state.filterState = {
+      ...state.filterState,
+      ...(options.category !== undefined ? { category: options.category } : {}),
+      ...(options.query !== undefined ? { query: options.query } : {}),
+      ...(options.sort !== undefined ? { sort: options.sort } : {}),
+    };
+  }
+
+  if (window.location.hash !== `#${target}`) {
+    window.location.hash = `#${target}`;
+  }
+  renderApp();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function handleOpenAuth(mode = 'login') {
+  openAuthModal(modalRoot, {
+    initialMode: mode,
+    showToast,
+    onSuccess: async (user) => {
+      state.user = user;
+      state.materials = await getAllMaterials();
+      navigate('dashboard');
+    },
+  });
+}
+
+function handleLogout() {
+  logoutUser();
+  state.user = null;
+  showToast('You have been logged out.', 'info');
+  if (state.route === 'profile' || state.route === 'dashboard') {
+    navigate('home');
+  } else {
+    renderApp();
+  }
+}
+
+async function handleDownload(materialId, triggerBtn = null) {
+  if (triggerBtn) triggerBtn.disabled = true;
+  try {
+    const { blob, fileName } = await getMaterialFile(materialId);
+    if (!blob || blob.size === 0) {
+      throw new Error('Downloaded file was empty or missing.');
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+    await recordMaterialDownload(materialId);
+    state.materials = await getAllMaterials();
+    renderApp();
+    showToast(`Downloaded "${fileName}"`, 'success');
+  } catch (err) {
+    showToast(err.message || 'Download failed. File could not be retrieved.', 'error');
+  } finally {
+    if (triggerBtn && document.body.contains(triggerBtn)) {
+      triggerBtn.disabled = false;
+    }
+  }
+}
+
+async function handlePreview(materialId) {
+  const material = state.materials.find((m) => m.id === materialId);
+  if (!material) {
+    showToast('Study material not found.', 'error');
+    return;
+  }
+
+  await openMaterialPreviewModal(modalRoot, {
+    material,
+    user: state.user,
+    showToast,
+    onDownload: handleDownload,
+    onOpenAuth: handleOpenAuth,
+    onReviewAdded: async () => {
+      state.materials = await getAllMaterials();
+      renderApp();
+    },
+  });
+}
+
+function renderApp() {
+  renderNavbar(navbarRoot, {
+    route: state.route,
+    user: state.user,
+    onNavigate: navigate,
+    onOpenAuth: handleOpenAuth,
+    onLogout: handleLogout,
+  });
+
+  renderFooter(footerRoot, {
+    onNavigate: navigate,
+    onOpenLegal: (type) => openLegalModal(modalRoot, type),
+  });
+
+  switch (state.route) {
+    case 'materials':
+      renderMaterialsPage(appRoot, {
+        materials: state.materials,
+        filterState: state.filterState,
+        onFilterChange: (patch) => {
+          state.filterState = { ...state.filterState, ...patch };
+        },
+        onNavigate: navigate,
+        onPreview: handlePreview,
+        onDownload: handleDownload,
+      });
+      break;
+
+    case 'dashboard':
+      renderDashboardPage(appRoot, {
+        user: state.user,
+        materials: state.materials,
+        onNavigate: navigate,
+        onOpenAuth: handleOpenAuth,
+        onPreview: handlePreview,
+        onDownload: handleDownload,
+      });
+      break;
+
+    case 'upload':
+      renderUploadPage(appRoot, {
+        user: state.user,
+        onOpenAuth: handleOpenAuth,
+        onNavigate: navigate,
+        showToast,
+        onUploaded: async (created) => {
+          state.materials = await getAllMaterials();
+          navigate('materials', { category: created.category, query: '' });
+        },
+      });
+      break;
+
+    case 'profile':
+      renderProfilePage(appRoot, {
+        user: state.user,
+        materials: state.materials,
+        onUserUpdated: (updatedUser) => {
+          state.user = updatedUser;
+          renderApp();
+        },
+        onMaterialsChanged: async () => {
+          state.materials = await getAllMaterials();
+          renderApp();
+        },
+        onNavigate: navigate,
+        onOpenAuth: handleOpenAuth,
+        onPreview: handlePreview,
+        onDownload: handleDownload,
+        showToast,
+      });
+      break;
+
+    case 'about':
+      renderAboutPage(appRoot, { onNavigate: navigate });
+      break;
+
+    case 'contact':
+      renderContactPage(appRoot, { user: state.user, showToast });
+      break;
+
+    case 'home':
+    default:
+      renderHomePage(appRoot, {
+        materials: state.materials,
+        user: state.user,
+        onNavigate: navigate,
+        onOpenAuth: handleOpenAuth,
+        onOpenPremium: () =>
+          openPremiumModal(modalRoot, { user: state.user, showToast }),
+        onPreview: handlePreview,
+        onDownload: handleDownload,
+      });
+      break;
+  }
+}
+
+async function bootstrap() {
+  appRoot.innerHTML = `
+    <div class="container section" style="text-align:center;">
+      <div class="glass-card" style="max-width:440px; margin:0 auto;">
+        <h2 style="margin:0 0 8px; font-family:var(--font-display);">Loading TEAM EVOLVE...</h2>
+        <p style="margin:0; color:var(--text-muted);">Preparing study material library and local storage.</p>
+      </div>
+    </div>
+  `;
+
+  try {
+    await initDB();
+    const [user, materials] = await Promise.all([getCurrentUser(), getAllMaterials()]);
+    state.user = user;
+    state.materials = materials;
+    state.route = parseRouteFromHash();
+    renderApp();
+  } catch (err) {
+    appRoot.innerHTML = `
+      <div class="container section">
+        <div class="alert alert-error" style="max-width:600px; margin:0 auto;">
+          <div>
+            <strong>Unable to initialize storage:</strong> ${escapeHtml(err.message || 'Unknown database error.')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  const nextRoute = parseRouteFromHash();
+  if (nextRoute !== state.route) {
+    state.route = nextRoute;
+    renderApp();
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalRoot.innerHTML.trim() !== '') {
+    modalRoot.innerHTML = '';
+  }
+});
+
+bootstrap();
+})();
+  </script>
+</body>
+</html>
